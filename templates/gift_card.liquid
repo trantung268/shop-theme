@@ -1,0 +1,458 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
+    <title>{{ shop.name }} &mdash; Gift Card ({{ gift_card.initial_value | money_without_trailing_zeros }})</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    {{ content_for_header }}
+
+    <style>
+      :root {
+        --bg: {{ settings.color_background | default: '#FFFFFF' }};
+        --cream: {{ settings.color_surface_alt | default: '#F4F3E8' }};
+        --navy: {{ settings.color_text | default: '#000033' }};
+        --muted: {{ settings.color_text_muted | default: '#4B4E6D' }};
+        --burgundy: {{ settings.color_accent | default: '#6E2F3E' }};
+        --gold: {{ settings.color_highlight | default: '#D17B0F' }};
+        --border: {{ settings.color_border | default: '#E5E4DC' }};
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--navy);
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .gc-top-ribbon {
+        width: 100%;
+        background: var(--burgundy);
+        color: #FFFFFF;
+        text-align: center;
+        padding: 10px 16px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .gc-page {
+        width: 100%;
+        max-width: 680px;
+        padding: clamp(28px, 5vw, 56px) 20px 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .gc-brand {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--navy);
+        text-decoration: none;
+        margin-bottom: 6px;
+      }
+
+      .gc-tagline {
+        margin: 0 0 28px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      /* Luxury Foil Gift Card */
+      .gc-card-shell {
+        width: 100%;
+        max-width: 520px;
+        aspect-ratio: 1.62 / 1;
+        border-radius: 22px;
+        padding: 12px;
+        background:
+          radial-gradient(circle at 88% 18%, rgba(209, 123, 15, 0.28), transparent 46%),
+          radial-gradient(circle at 12% 85%, rgba(110, 47, 62, 0.55), transparent 52%),
+          linear-gradient(135deg, #000033 0%, #0A0A47 58%, #1C0D26 100%);
+        box-shadow: 0 24px 56px rgba(0, 0, 51, 0.22), 0 4px 14px rgba(0, 0, 51, 0.12);
+        position: relative;
+        overflow: hidden;
+        color: #FFFFFF;
+      }
+
+      .gc-card-shell::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.06) 50%, transparent 65%);
+        pointer-events: none;
+      }
+
+      .gc-card-inner {
+        height: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(209, 123, 15, 0.52);
+        padding: clamp(18px, 3.5vw, 28px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+      }
+
+      .gc-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .gc-card-brand {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #F4F3E8;
+      }
+
+      .gc-card-pill {
+        padding: 4px 12px;
+        border-radius: 99px;
+        background: rgba(110, 47, 62, 0.85);
+        border: 1px solid rgba(209, 123, 15, 0.55);
+        color: #F4F3E8;
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .gc-card-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .gc-card-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #E8B968;
+        font-weight: 600;
+      }
+
+      .gc-card-amount {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(2.3rem, 6vw, 3.4rem);
+        font-weight: 700;
+        line-height: 1;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+      }
+
+      .gc-card-balance {
+        font-size: 0.8rem;
+        color: #F4F3E8;
+        opacity: 0.88;
+      }
+
+      .gc-card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(244, 243, 232, 0.16);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(244, 243, 232, 0.78);
+      }
+
+      .gc-status-alert {
+        margin-top: 18px;
+        padding: 8px 16px;
+        border-radius: 99px;
+        background: var(--burgundy);
+        color: #FFFFFF;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      /* Redemption Box */
+      .gc-redeem-box {
+        width: 100%;
+        max-width: 520px;
+        margin-top: 26px;
+        padding: 24px 22px;
+        border-radius: 18px;
+        background: var(--cream);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .gc-redeem-title {
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--burgundy);
+      }
+
+      .gc-code-row {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .gc-code-field {
+        flex: 1 1 220px;
+        padding: 12px 18px;
+        border-radius: 99px;
+        background: #FFFFFF;
+        border: 1.5px dashed var(--gold);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 1.08rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--navy);
+        text-align: center;
+        user-select: all;
+      }
+
+      .gc-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 10px 26px;
+        border-radius: 99px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        transition: transform 0.15s ease, filter 0.18s ease, background-color 0.18s ease;
+      }
+
+      .gc-btn:active { transform: scale(0.98); }
+
+      .gc-btn--gold {
+        background: var(--gold);
+        color: #FFFFFF;
+        border-color: var(--gold);
+      }
+      .gc-btn--gold:hover { filter: brightness(0.93); }
+
+      .gc-btn--navy {
+        background: var(--navy);
+        color: #FFFFFF;
+        border-color: var(--navy);
+      }
+      .gc-btn--navy:hover { opacity: 0.92; }
+
+      .gc-btn--outline {
+        background: #FFFFFF;
+        color: var(--navy);
+        border-color: var(--navy);
+      }
+      .gc-btn--outline:hover { background: var(--cream); }
+
+      .gc-instructions {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--muted);
+        max-width: 44ch;
+      }
+
+      /* QR & Actions */
+      .gc-qr-wrap {
+        margin-top: 24px;
+        padding: 14px;
+        background: #FFFFFF;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .gc-qr-wrap img {
+        display: block;
+        width: 120px;
+        height: 120px;
+      }
+
+      .gc-qr-caption {
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .gc-actions {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .gc-wallet {
+        margin-top: 18px;
+      }
+
+      @media print {
+        .gc-top-ribbon,
+        .gc-actions,
+        .gc-wallet,
+        #CopyCodeBtn { display: none !important; }
+        body { background: #FFFFFF; }
+        .gc-card-shell { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="gc-top-ribbon">Complimentary Digital E-Gift Card &bull; {{ shop.name }}</div>
+
+    <main class="gc-page">
+      <a href="{{ shop.url }}" class="gc-brand">{{ shop.name }}</a>
+      <p class="gc-tagline">A timeless gift, thoughtfully personalized just for you.</p>
+
+      <div class="gc-card-shell">
+        <div class="gc-card-inner">
+          <div class="gc-card-head">
+            <span class="gc-card-brand">{{ shop.name }}</span>
+            <span class="gc-card-pill">E-Gift Card</span>
+          </div>
+
+          <div class="gc-card-center">
+            <span class="gc-card-label">Gift Value</span>
+            <div class="gc-card-amount">
+              {%- if settings.currency_code_enabled -%}
+                {{ gift_card.initial_value | money_with_currency }}
+              {%- else -%}
+                {{ gift_card.initial_value | money_without_trailing_zeros }}
+              {%- endif -%}
+            </div>
+            {%- if gift_card.balance != gift_card.initial_value -%}
+              <div class="gc-card-balance">
+                Remaining Balance: <strong>{{ gift_card.balance | money }}</strong>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="gc-card-foot">
+            <span>Personalized Luxury</span>
+            <span>
+              {%- if gift_card.expires_on -%}
+                Valid thru {{ gift_card.expires_on | date: '%b %d, %Y' }}
+              {%- else -%}
+                No Expiration
+              {%- endif -%}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {%- if gift_card.enabled == false or gift_card.expired -%}
+        <div class="gc-status-alert">
+          {%- if gift_card.expired -%}
+            This gift card has expired.
+          {%- else -%}
+            This gift card is currently disabled.
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="gc-redeem-box">
+        <div class="gc-redeem-title">Your Exclusive Gift Code</div>
+        <div class="gc-code-row">
+          <div class="gc-code-field" id="GiftCardCode">{{ gift_card.code | format_code }}</div>
+          <button type="button" class="gc-btn gc-btn--gold" id="CopyCodeBtn">Copy Code</button>
+        </div>
+        <p class="gc-instructions">
+          Enter this code at checkout to apply your gift balance toward any personalized gift in our store.
+        </p>
+      </div>
+
+      <div class="gc-qr-wrap">
+        <div id="QrCode" data-identifier="{{ gift_card.qr_identifier }}"></div>
+        <span class="gc-qr-caption">Scan at Checkout</span>
+      </div>
+
+      {%- if gift_card.pass_url -%}
+        <div class="gc-wallet">
+          <a href="{{ gift_card.pass_url }}">
+            <img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="Add to Apple Wallet">
+          </a>
+        </div>
+      {%- endif -%}
+
+      <div class="gc-actions">
+        <a href="{{ shop.url }}" class="gc-btn gc-btn--gold" target="_blank" rel="noopener">
+          Start Shopping
+        </a>
+        <button type="button" class="gc-btn gc-btn--outline" onclick="window.print();">
+          Print Gift Card
+        </button>
+      </div>
+    </main>
+
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var qrEl = document.getElementById('QrCode');
+        if (qrEl && typeof QRCode !== 'undefined') {
+          new QRCode(qrEl, {
+            text: qrEl.dataset.identifier,
+            width: 120,
+            height: 120,
+            colorDark: '#000033',
+            colorLight: '#FFFFFF'
+          });
+        }
+
+        var copyBtn = document.getElementById('CopyCodeBtn');
+        var codeEl = document.getElementById('GiftCardCode');
+        if (copyBtn && codeEl) {
+          copyBtn.addEventListener('click', function () {
+            var codeText = codeEl.textContent.trim();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(codeText).then(function () {
+                copyBtn.textContent = 'Copied ✓';
+                setTimeout(function () { copyBtn.textContent = 'Copy Code'; }, 2200);
+              });
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
