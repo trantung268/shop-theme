@@ -1,0 +1,86 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading-center">
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="section-subtitle">
+          <span class="product-card__star">&#9733;</span> {{ section.settings.subheading }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="carousel-wrap" data-carousel-container>
+      <button type="button" class="carousel-arrow carousel-arrow--float carousel-arrow--prev" data-carousel-prev aria-label="Previous">
+        {% render 'icon', icon: 'chevron-left' %}
+      </button>
+
+      <div class="carousel-track" data-carousel-track>
+        {%- for block in section.blocks -%}
+          <article class="photo-review-card" {{ block.shopify_attributes }}>
+            <div class="photo-review-card__img">
+              {%- if block.settings.photo != blank -%}
+                <img src="{{ block.settings.photo | image_url: width: 520 }}" alt="{{ block.settings.author | escape }}" loading="lazy">
+              {%- else -%}
+                {%- assign p_idx = forloop.index | modulo: 6 | plus: 1 -%}
+                {{ 'product-' | append: p_idx | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="photo-review-card__body">
+              <div class="photo-review-card__name">{{ block.settings.author }}</div>
+              <div class="photo-review-card__verified">Verified Buyer</div>
+              <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="photo-review-card__quote">"{{ block.settings.quote }}"</p>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      <button type="button" class="carousel-arrow carousel-arrow--float carousel-arrow--next" data-carousel-next aria-label="Next">
+        {% render 'icon', icon: 'chevron-right' %}
+      </button>
+    </div>
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="section-cta-center">
+        <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="btn btn-highlight">
+          {{ section.settings.cta_label }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Photo Reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Trusted by 2.5M+ Customers" },
+    { "type": "text", "id": "subheading", "label": "Rating summary", "default": "4.9/5 from 62,167+ verified reviews" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "See All Reviews" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Photo review",
+      "settings": [
+        { "type": "image_picker", "id": "photo", "label": "Customer square photo" },
+        { "type": "text", "id": "author", "label": "Customer name", "default": "Sarah M." },
+        { "type": "textarea", "id": "quote", "label": "Review quote", "default": "Ordered a custom family ornament and it turned out even better than the preview! Super crisp print and fast shipping." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Photo Reviews",
+      "blocks": [
+        { "type": "review", "settings": { "author": "Emily R.", "quote": "My mom teared up opening her personalized mug. The photo print quality is crystal clear and arrived earlier than expected!" } },
+        { "type": "review", "settings": { "author": "Michael D.", "quote": "Got matching custom Christmas pajamas and ornaments for the whole family. Everything fit great and feels super soft." } },
+        { "type": "review", "settings": { "author": "Jessica T.", "quote": "The custom pet portrait hooded blanket is my new favorite cozy item. Already ordered two more as gifts!" } },
+        { "type": "review", "settings": { "author": "Daniel K.", "quote": "Easy personalization process, fast USA production, and thoughtful packaging. Definitely my go-to gift store." } },
+        { "type": "review", "settings": { "author": "Lauren W.", "quote": "Amazing quality and customer support helped me adjust my custom name spelling within minutes!" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

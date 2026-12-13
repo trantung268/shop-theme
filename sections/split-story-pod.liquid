@@ -1,0 +1,145 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="split-pod">
+      <div class="split-pod__media">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 1000 }}"
+            alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+            loading="lazy"
+          >
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag }}
+        {%- endif -%}
+      </div>
+
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {%- endif -%}
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+        <p class="section-subtitle">{{ section.settings.body }}</p>
+
+        <div class="spec-grid">
+          <div class="spec-card">
+            <strong>{{ section.settings.spec_1_value }}</strong>
+            <span>{{ section.settings.spec_1_label }}</span>
+          </div>
+          <div class="spec-card">
+            <strong>{{ section.settings.spec_2_value }}</strong>
+            <span>{{ section.settings.spec_2_label }}</span>
+          </div>
+          <div class="spec-card">
+            <strong>{{ section.settings.spec_3_value }}</strong>
+            <span>{{ section.settings.spec_3_label }}</span>
+          </div>
+          <div class="spec-card">
+            <strong>{{ section.settings.spec_4_value }}</strong>
+            <span>{{ section.settings.spec_4_label }}</span>
+          </div>
+        </div>
+
+        {%- if section.settings.cta_label != blank -%}
+          <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="btn btn-primary">
+            {{ section.settings.cta_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "POD Print Quality Story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Craftsmanship / print closeup image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE PRINT STANDARD"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gallery-Grade Inks on Heavyweight Blanks"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Description",
+      "default": "Every single piece is printed individually on demand using Kornit water-based eco inks that bond directly into the fabric fibers — zero cracking, zero peeling, zero landfill overstock."
+    },
+    {
+      "type": "text",
+      "id": "spec_1_value",
+      "label": "Spec 1 value",
+      "default": "280–420 GSM"
+    },
+    {
+      "type": "text",
+      "id": "spec_1_label",
+      "label": "Spec 1 label",
+      "default": "100% Ring-Spun Organic Cotton"
+    },
+    {
+      "type": "text",
+      "id": "spec_2_value",
+      "label": "Spec 2 value",
+      "default": "1200 DPI"
+    },
+    {
+      "type": "text",
+      "id": "spec_2_label",
+      "label": "Spec 2 label",
+      "default": "Ultra-Crisp DTG & DTF Precision"
+    },
+    {
+      "type": "text",
+      "id": "spec_3_value",
+      "label": "Spec 3 value",
+      "default": "2–4 Days"
+    },
+    {
+      "type": "text",
+      "id": "spec_3_label",
+      "label": "Spec 3 label",
+      "default": "Fulfilled Near Your Delivery Zone"
+    },
+    {
+      "type": "text",
+      "id": "spec_4_value",
+      "label": "Spec 4 value",
+      "default": "OEKO-TEX®"
+    },
+    {
+      "type": "text",
+      "id": "spec_4_label",
+      "label": "Spec 4 label",
+      "default": "Certified Non-Toxic Vegan Inks"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Explore Our Blanks"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "POD Print Quality Story"
+    }
+  ]
+}
+{% endschema %}

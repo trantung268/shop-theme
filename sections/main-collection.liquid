@@ -1,0 +1,105 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">COLLECTION</div>
+        <h1 class="section-title">{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}
+          <div class="section-subtitle">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+      <div style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">
+        {{ 'collections.general.products_count' | t: count: collection.products_count }}
+      </div>
+    </div>
+
+    <div class="collection-toolbar">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        {%- for filter in collection.filters -%}
+          {%- for active_val in filter.active_values -%}
+            <a href="{{ active_val.url_to_remove }}" class="badge" style="border:1px solid var(--border);">
+              {{ active_val.label }} &times;
+            </a>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <label for="CollectionSort" style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">
+          {{ 'collections.general.sort_by' | t }}
+        </label>
+        <select id="CollectionSort" class="filter-select" data-collection-sort>
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+              {{ option.name }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- if collection.products_count > 0 -%}
+        <div class="product-grid product-grid--{{ section.settings.columns }}">
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product, show_vendor: section.settings.show_vendor %}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="Pagination">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a>
+            {%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}">{{ part.title }}</a>
+              {%- else -%}
+                <span class="{% if part.title == paginate.current_page %}current{% endif %}">{{ part.title }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}">{{ 'general.pagination.next' | t }}</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- else -%}
+        <p style="color:var(--text-muted);padding:48px 0;">{{ 'collections.general.empty' | t }}</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "label": "Products per page",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

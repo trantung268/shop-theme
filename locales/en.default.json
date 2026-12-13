@@ -1,0 +1,84 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search",
+      "cart": "Cart",
+      "account": "Account"
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search tees, hoodies, prints, designs...",
+      "submit": "Search",
+      "results_count": "{{ count }} results for \"{{ terms }}\"",
+      "no_results": "No designs or products matched \"{{ terms }}\". Try a different keyword."
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ current }} of {{ total }}"
+    },
+    "404": {
+      "title": "404 — Drop Not Found",
+      "subtext": "The page or design you are looking for may have moved or sold out.",
+      "link": "Back to All Drops"
+    },
+    "password": {
+      "title": "New Drop Loading",
+      "subtitle": "Enter the store password to get early access to our limited print-on-demand collection.",
+      "password_placeholder": "Enter password",
+      "enter": "Enter Store"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Bag",
+      "quick_add": "+ Quick Add",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "sale": "Save {{ percent }}%",
+      "new": "New Drop",
+      "quantity": "Quantity",
+      "size_guide": "Size Guide",
+      "custom_text_label": "Personalize Your Print (Optional)",
+      "custom_text_placeholder": "Add custom name, year, or quote...",
+      "custom_preview": "Live Print Preview:",
+      "production_notice": "Printed to order in 2–4 business days. Zero overproduction.",
+      "view_details": "View Product"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_collections": "Shop by Category",
+      "empty": "No products in this collection yet.",
+      "sort_by": "Sort by",
+      "filter": "Filter",
+      "clear_filters": "Clear all",
+      "products_count": "{{ count }} items"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Bag",
+      "empty": "Your bag is currently empty.",
+      "continue_shopping": "Explore Latest Drops",
+      "subtotal": "Subtotal",
+      "taxes_and_shipping": "Taxes & shipping calculated at checkout.",
+      "checkout": "Checkout Securely",
+      "view_cart": "View Full Bag",
+      "note_label": "Order Note / Gift Message",
+      "note_placeholder": "Add a gift note or special print instructions...",
+      "remove": "Remove",
+      "free_shipping_remaining": "Add {{ amount }} more for FREE shipping",
+      "free_shipping_unlocked": "You've unlocked FREE Express Shipping!"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Read Story",
+      "back_to_blog": "Back to Journal"
+    }
+  }
+}

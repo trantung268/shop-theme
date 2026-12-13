@@ -1,0 +1,135 @@
+{%- assign just_in_col = section.settings.collection -%}
+
+<section class="section-pad band-peach">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:24px;">{{ section.settings.heading }}</h2>
+
+    <!-- Sub-row 1: NEW PRODUCT LINES -->
+    <div data-carousel-container>
+      <div class="section-row-head" style="margin-bottom:14px;">
+        <div>
+          <div class="eyebrow-orange">{{ section.settings.lines_eyebrow }}</div>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-arrow" data-carousel-prev aria-label="Previous">
+            {% render 'icon', icon: 'chevron-left' %}
+          </button>
+          <button type="button" class="carousel-arrow" data-carousel-next aria-label="Next">
+            {% render 'icon', icon: 'chevron-right' %}
+          </button>
+        </div>
+      </div>
+
+      <div class="new-lines-layout">
+        <div>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
+            {{ section.settings.lines_description }}
+          </p>
+        </div>
+        <div class="carousel-track" data-carousel-track>
+          {%- for block in section.blocks -%}
+            <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="landscape-card" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 680 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- else -%}
+                {%- assign p_idx = forloop.index | modulo: 2 | plus: 1 -%}
+                {{ 'lifestyle-' | append: p_idx | placeholder_svg_tag }}
+              {%- endif -%}
+              <div class="seasonal-feature__scrim"></div>
+              <span class="landscape-card__label">{{ block.settings.title }} &rsaquo;</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-row 2: JUST IN -->
+    <div data-carousel-container>
+      <div class="section-row-head" style="margin-bottom:16px;">
+        <div>
+          <div class="eyebrow-orange">{{ section.settings.justin_eyebrow }}</div>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">{{ section.settings.justin_description }}</p>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-arrow" data-carousel-prev aria-label="Previous">
+            {% render 'icon', icon: 'chevron-left' %}
+          </button>
+          <button type="button" class="carousel-arrow" data-carousel-next aria-label="Next">
+            {% render 'icon', icon: 'chevron-right' %}
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-track" data-carousel-track>
+        {%- if just_in_col != blank and just_in_col.products_count > 0 -%}
+          {%- for product in just_in_col.products limit: 10 -%}
+            <div class="justin-item">
+              {% render 'product-card', product: product, badge_style: 'new', hide_rating: true %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..6) -%}
+            {%- assign p_idx = i | modulo: 6 | plus: 1 -%}
+            <div class="justin-item">
+              <article class="product-card">
+                <div class="product-card__media">
+                  {{ 'product-' | append: p_idx | placeholder_svg_tag: 'product-card__img' }}
+                  <div class="product-card__badges"><span class="badge badge--new">New</span></div>
+                </div>
+                <div class="product-card__info">
+                  <div class="product-card__title">New Custom Personalized Gift Edition #{{ i }}</div>
+                  <div class="price">$24.95 USD</div>
+                </div>
+              </article>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="section-cta-center">
+        <a href="{{ just_in_col.url | default: routes.all_products_collection_url }}" class="btn btn-highlight">
+          {{ section.settings.cta_label }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "New Arrivals Peach Band",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Section heading", "default": "New Arrivals" },
+    { "type": "text", "id": "lines_eyebrow", "label": "Sub-row 1 label", "default": "NEW PRODUCT LINES" },
+    { "type": "textarea", "id": "lines_description", "label": "Sub-row 1 description", "default": "Explore our latest product lines, made for gifting, everyday use, and more moments worth personalizing." },
+    { "type": "text", "id": "justin_eyebrow", "label": "Sub-row 2 label", "default": "JUST IN" },
+    { "type": "text", "id": "justin_description", "label": "Sub-row 2 description", "default": "See what just landed and find a new favorite to personalize." },
+    { "type": "collection", "id": "collection", "label": "Just In collection" },
+    { "type": "text", "id": "cta_label", "label": "Bottom button label", "default": "View All New Arrivals" }
+  ],
+  "blocks": [
+    {
+      "type": "product_line",
+      "name": "New product line card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Line title", "default": "LED Tree Lights" },
+        { "type": "image_picker", "id": "image", "label": "Wide landscape photo" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Arrivals Peach Band",
+      "blocks": [
+        { "type": "product_line", "settings": { "title": "LED Tree Lights" } },
+        { "type": "product_line", "settings": { "title": "Wireless Bottle Lamp" } },
+        { "type": "product_line", "settings": { "title": "Velvet Favor Bag" } },
+        { "type": "product_line", "settings": { "title": "Custom Chair Cover" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

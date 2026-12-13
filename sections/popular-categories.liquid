@@ -1,0 +1,67 @@
+<section class="section-pad" style="padding-top: 12px;">
+  <div class="container">
+    <div class="section-heading-center">
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="popular-grid">
+      {%- for block in section.blocks -%}
+        {%- assign col = block.settings.collection -%}
+        {%- assign img = block.settings.image | default: col.featured_image -%}
+        <a href="{{ block.settings.link | default: col.url | default: routes.all_products_collection_url }}" class="square-card" style="min-width:0;flex:unset;" {{ block.shopify_attributes }}>
+          <div class="square-card__media">
+            {%- if block.settings.is_sale_card -%}
+              <div class="sale-graphic-tile">
+                <span style="font-size:0.85rem;font-family:var(--font-body);letter-spacing:0.1em;font-weight:700;">SAVE</span>
+                <span>{{ block.settings.sale_badge_text | default: 'UP TO 40%' }}</span>
+              </div>
+            {%- elsif img != blank -%}
+              <img src="{{ img | image_url: width: 520 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+            {%- else -%}
+              {%- assign p_idx = forloop.index | modulo: 6 | plus: 1 -%}
+              {{ 'product-' | append: p_idx | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+          <span class="square-card__label">{{ block.settings.title | default: col.title }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Popular Category Strip",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Popular Category" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category card",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Category label", "default": "Christmas Ornaments" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Custom square image" },
+        { "type": "url", "id": "link", "label": "Custom link (optional)" },
+        { "type": "checkbox", "id": "is_sale_card", "label": "Style as orange Sale graphic card", "default": false },
+        { "type": "text", "id": "sale_badge_text", "label": "Sale card text", "default": "UP TO 40%" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Popular Category Strip",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Christmas Ornaments" } },
+        { "type": "category", "settings": { "title": "Funny Socks" } },
+        { "type": "category", "settings": { "title": "Warm & Cozy" } },
+        { "type": "category", "settings": { "title": "Custom Photo Gifts" } },
+        { "type": "category", "settings": { "title": "For Pet Lovers" } },
+        { "type": "category", "settings": { "title": "Sale", "is_sale_card": true, "sale_badge_text": "UP TO 40%" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

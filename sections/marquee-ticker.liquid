@@ -1,0 +1,68 @@
+<section
+  class="marquee-section"
+  style="background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};"
+  aria-label="Brand highlights"
+>
+  <div class="marquee-track">
+    {%- for i in (1..2) -%}
+      {%- for block in section.blocks -%}
+        <span class="marquee-item" {{ block.shopify_attributes }}>
+          <span>{{ block.settings.text }}</span>
+          <span class="marquee-sep" aria-hidden="true">&#10022;</span>
+        </span>
+      {%- endfor -%}
+      {%- if section.blocks.size == 0 -%}
+        <span class="marquee-item">PRINTED ON DEMAND <span class="marquee-sep">&#10022;</span></span>
+        <span class="marquee-item">280GSM HEAVYWEIGHT COTTON <span class="marquee-sep">&#10022;</span></span>
+        <span class="marquee-item">WATER-BASED ECO INKS <span class="marquee-sep">&#10022;</span></span>
+        <span class="marquee-item">WORLDWIDE EXPRESS SHIPPING <span class="marquee-sep">&#10022;</span></span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee Ticker",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#0B0B0D"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Ticker phrase",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Phrase",
+          "default": "PRINTED ON DEMAND — ZERO WASTE"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee Ticker",
+      "blocks": [
+        { "type": "item", "settings": { "text": "PRINTED FRESH TO ORDER" } },
+        { "type": "item", "settings": { "text": "280GSM HEAVYWEIGHT COTTON" } },
+        { "type": "item", "settings": { "text": "ULTRA-CRISP DTG & DTF PRINTS" } },
+        { "type": "item", "settings": { "text": "FREE SHIPPING OVER $75" } },
+        { "type": "item", "settings": { "text": "30-DAY QUALITY GUARANTEE" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

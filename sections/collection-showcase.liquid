@@ -1,0 +1,110 @@
+<section class="section-pad" style="padding-top: 0;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {%- endif -%}
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+
+    <div class="collection-grid collection-grid--{{ section.settings.columns }}">
+      {%- for block in section.blocks -%}
+        {%- assign col = block.settings.collection -%}
+        {%- assign tile_title = block.settings.custom_title | default: col.title | default: 'Graphic Collection' -%}
+        {%- assign tile_image = block.settings.custom_image | default: col.featured_image -%}
+        <a href="{{ col.url | default: routes.all_products_collection_url }}" class="collection-tile" {{ block.shopify_attributes }}>
+          {%- if tile_image != blank -%}
+            <img
+              class="collection-tile__img"
+              src="{{ tile_image | image_url: width: 800 }}"
+              alt="{{ tile_title | escape }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'collection-tile__img' }}
+          {%- endif -%}
+          <div class="collection-tile__scrim"></div>
+          <div class="collection-tile__body">
+            <h3 class="collection-tile__title">{{ tile_title }}</h3>
+            <div class="collection-tile__meta">
+              <span>{{ block.settings.tagline | default: 'Explore Collection' }}</span>
+              {% render 'icon', icon: 'arrow-right' %}
+            </div>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "POD Category Showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CURATED SILHOUETTES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom cover image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom title (optional)"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Subtitle / CTA",
+          "default": "Shop Now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "POD Category Showcase",
+      "blocks": [
+        { "type": "category", "settings": { "custom_title": "Oversized Graphic Tees", "tagline": "280GSM Heavyweight" } },
+        { "type": "category", "settings": { "custom_title": "Boxy Street Hoodies", "tagline": "420GSM French Terry" } },
+        { "type": "category", "settings": { "custom_title": "Custom Wall Art", "tagline": "Museum Matte Paper" } },
+        { "type": "category", "settings": { "custom_title": "Personalized Gifts", "tagline": "Mugs, Totes & Cases" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

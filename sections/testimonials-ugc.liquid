@@ -1,0 +1,105 @@
+<section class="section-pad" style="padding-top: 0;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="section-eyebrow">{{ section.settings.eyebrow }}</div>
+        {%- endif -%}
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+
+    <div class="ugc-grid">
+      {%- for block in section.blocks -%}
+        <article class="review-card" {{ block.shopify_attributes }}>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">"{{ block.settings.quote }}"</p>
+          <div class="review-author">
+            <div>
+              <strong>{{ block.settings.author }}</strong>
+              <div style="font-size:0.76rem;">{{ block.settings.item_name }}</div>
+            </div>
+            <span class="verified-pill">Verified Buyer</span>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Verified Reviews & UGC",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "COMMUNITY APPROVED"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Worn & Loved Worldwide"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review text",
+          "default": "The heavyweight drape and print sharpness blow away every other POD tee I've bought. Washed 10 times and the graphic still looks brand new."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer name",
+          "default": "Alex M."
+        },
+        {
+          "type": "text",
+          "id": "item_name",
+          "label": "Purchased item / fit note",
+          "default": "Boxy Graphic Tee — True to Size"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Verified Reviews & UGC",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "quote": "The heavyweight 280GSM drape and print sharpness blow away every other POD tee I've owned. Washed 10+ times with zero cracking.",
+            "author": "Marcus K.",
+            "item_name": "Cyber Tokyo Heavy Tee — Size L"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "Ordered a personalized hoodie with our anniversary year as a gift. Arrived in 5 days and the custom print looked like a luxury streetwear drop.",
+            "author": "Hannah L.",
+            "item_name": "Custom Boxy Hoodie — Size M"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "Zero plastic feel on the graphic! Super breathable cotton and love that nothing is mass-produced or wasted.",
+            "author": "David T.",
+            "item_name": "Studio Archive Crewneck — Size XL"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

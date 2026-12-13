@@ -1,0 +1,59 @@
+{%- assign target_col = section.settings.collection -%}
+
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading-center">
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="product-grid product-grid--5">
+      {%- if target_col != blank and target_col.products_count > 0 -%}
+        {%- for product in target_col.products limit: section.settings.products_to_show -%}
+          {%- assign b_style = 'auto' -%}
+          {%- if forloop.index <= 7 -%}{%- assign b_style = 'bestseller' -%}{%- endif -%}
+          {% render 'product-card', product: product, badge_style: b_style %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..section.settings.products_to_show) -%}
+          {%- assign p_idx = i | modulo: 6 | plus: 1 -%}
+          <article class="product-card">
+            <div class="product-card__media">
+              {{ 'product-' | append: p_idx | placeholder_svg_tag: 'product-card__img' }}
+              {%- if i <= 7 -%}
+                <div class="product-card__badges"><span class="badge">Best Seller</span></div>
+              {%- endif -%}
+            </div>
+            <div class="product-card__info">
+              <div class="product-card__title">Personalized Custom Family Keepsake Gift #{{ i }}</div>
+              <div class="product-card__rating"><span>4.9</span><span class="product-card__star">&#9733;</span><span>({{ i | times: 13 | plus: 42 }})</span></div>
+              <div class="price">$23.95 USD</div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="section-cta-center">
+        <a href="{{ target_col.url | default: routes.all_products_collection_url }}" class="btn btn-highlight">
+          {{ section.settings.cta_label }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Top Trending Gifts Grid",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Top Trending Gifts" },
+    { "type": "collection", "id": "collection", "label": "Trending collection" },
+    { "type": "range", "id": "products_to_show", "min": 5, "max": 15, "step": 5, "label": "Products to show (5 per row)", "default": 10 },
+    { "type": "text", "id": "cta_label", "label": "Bottom button label", "default": "See All Trending" }
+  ],
+  "presets": [
+    { "name": "Top Trending Gifts Grid" }
+  ]
+}
+{% endschema %}

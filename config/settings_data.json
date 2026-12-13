@@ -1,0 +1,82 @@
+{
+  "current": {
+    "color_background": "#FFFFFF",
+    "color_surface": "#FFFFFF",
+    "color_surface_alt": "#FFF2E6",
+    "color_text": "#0F233C",
+    "color_text_muted": "#556274",
+    "color_accent": "#0F233C",
+    "color_accent_text": "#FFFFFF",
+    "color_highlight": "#E66F33",
+    "color_border": "#E6E8EC",
+    "color_dark_bg": "#0F233C",
+    "color_dark_text": "#F7F8FA",
+    "font_heading": "playfair_display_n7",
+    "font_body": "poppins_n4",
+    "heading_scale": 100,
+    "body_size": 14,
+    "page_width": 1320,
+    "card_radius": 12,
+    "button_radius": 99,
+    "product_card_ratio": "1 / 1",
+    "enable_hover_image": true,
+    "enable_color_swatches": false,
+    "enable_quick_add": true,
+    "show_floating_help": true,
+    "enable_cart_drawer": true,
+    "enable_free_shipping_bar": true,
+    "free_shipping_threshold": 75,
+    "enable_cart_note": true,
+    "cart_upsell_heading": "Complete Your Gift",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "show_announcement": true,
+          "text": "🎄 Last-minute gifts, made in the USA",
+          "link_label": "Shop now",
+          "link": "",
+          "bg_color": "#A9151E",
+          "text_color": "#FFFFFF"
+        }
+      },
+      "header": {
+        "type": "header",
+        "blocks": {
+          "n1": { "type": "nav_item", "settings": { "label": "Christmas", "url": "/collections/all" } },
+          "n2": { "type": "nav_item", "settings": { "label": "Occasions", "url": "/collections" } },
+          "n3": { "type": "nav_item", "settings": { "label": "Recipients", "url": "/collections" } },
+          "n4": { "type": "nav_item", "settings": { "label": "Hobbies", "url": "/collections" } },
+          "n5": { "type": "nav_item", "settings": { "label": "Clothing & Jewelry", "url": "/collections/all" } },
+          "n6": { "type": "nav_item", "settings": { "label": "Home & Kitchen", "url": "/collections/all" } },
+          "n7": { "type": "nav_item", "settings": { "label": "Drinkware & Barware", "url": "/collections/all" } },
+          "n8": { "type": "nav_item", "settings": { "label": "Accessories", "url": "/collections/all" } },
+          "n9": { "type": "nav_item", "settings": { "label": "Best Sellers", "url": "/collections/all" } },
+          "n10": { "type": "nav_item", "settings": { "label": "New Arrivals", "url": "/collections/all" } }
+        },
+        "block_order": ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10"],
+        "settings": {
+          "logo_width": 150,
+          "use_shopify_menu": false,
+          "menu": "main-menu",
+          "sticky_header": true,
+          "search_placeholder": "Search for the perfect gifts",
+          "track_order_label": "Track Order",
+          "track_order_url": ""
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "company_name": "VELO PRINTS INC.",
+          "address": "Address: 254 Chapman Rd, Ste 208, Newark, Delaware 19702, USA",
+          "support_hours": "Support time: Mon–Sat: 9AM–5PM",
+          "ticket_label": "Submit a ticket",
+          "show_payment_icons": false,
+          "copyright_text": "All rights reserved."
+        }
+      }
+    },
+    "content_for_index": []
+  }
+}

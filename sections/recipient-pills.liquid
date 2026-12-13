@@ -1,0 +1,58 @@
+<section class="section-pad band-peach">
+  <div class="container">
+    <div class="section-heading-center">
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="recipient-pills">
+      {%- for block in section.blocks -%}
+        <a
+          href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+          class="recipient-pill"
+          {{ block.shopify_attributes }}
+        >
+          {{ block.settings.label }}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recipient Pill Selector",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Who Are You Shopping For Today?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "recipient",
+      "name": "Recipient pill",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Pill label", "default": "Couples" },
+        { "type": "url", "id": "link", "label": "Destination link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recipient Pill Selector",
+      "blocks": [
+        { "type": "recipient", "settings": { "label": "Couples" } },
+        { "type": "recipient", "settings": { "label": "Kids" } },
+        { "type": "recipient", "settings": { "label": "Pet Lovers" } },
+        { "type": "recipient", "settings": { "label": "Besties" } },
+        { "type": "recipient", "settings": { "label": "Mom/Grandma" } },
+        { "type": "recipient", "settings": { "label": "Dad/Grandpa" } },
+        { "type": "recipient", "settings": { "label": "Coworkers" } },
+        { "type": "recipient", "settings": { "label": "Memorial" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

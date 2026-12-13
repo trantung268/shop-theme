@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_bundle_callout": true,
+        "enable_pod_personalization": true,
+        "show_dynamic_checkout": true
+      }
+    },
+    "trust": {
+      "type": "value-props-bar",
+      "settings": {}
+    },
+    "more_drops": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "PAIR IT WITH",
+        "heading": "You May Also Like",
+        "subtitle": "",
+        "products_to_show": 4,
+        "columns": "4",
+        "view_all_label": "View All"
+      }
+    }
+  },
+  "order": ["main", "trust", "more_drops"]
+}

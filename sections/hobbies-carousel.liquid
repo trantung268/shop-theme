@@ -1,0 +1,81 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading-center">
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="carousel-wrap" data-carousel-container>
+      <button type="button" class="carousel-arrow carousel-arrow--float carousel-arrow--prev" data-carousel-prev aria-label="Previous">
+        {% render 'icon', icon: 'chevron-left' %}
+      </button>
+
+      <div class="carousel-track" data-carousel-track>
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="hobby-card" {{ block.shopify_attributes }}>
+            <div class="hobby-card__box">
+              {%- if block.settings.custom_icon != blank -%}
+                <img src="{{ block.settings.custom_icon | image_url: width: 160 }}" alt="{{ block.settings.title | escape }}" style="width:56px;height:56px;object-fit:contain;" loading="lazy">
+              {%- else -%}
+                {% render 'icon', icon: block.settings.icon_name %}
+              {%- endif -%}
+            </div>
+            <span class="square-card__label">{{ block.settings.title }}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+
+      <button type="button" class="carousel-arrow carousel-arrow--float carousel-arrow--next" data-carousel-next aria-label="Next">
+        {% render 'icon', icon: 'chevron-right' %}
+      </button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hobbies Icon Carousel",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What's Your Loved One Into?" }
+  ],
+  "blocks": [
+    {
+      "type": "hobby",
+      "name": "Hobby card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Hobby label", "default": "Traveling" },
+        {
+          "type": "select",
+          "id": "icon_name",
+          "label": "Line-art icon",
+          "options": [
+            { "value": "hobby-travel", "label": "Traveling" },
+            { "value": "hobby-reading", "label": "Reading" },
+            { "value": "hobby-garden", "label": "Gardening" },
+            { "value": "hobby-camping", "label": "Camping" },
+            { "value": "hobby-golf", "label": "Golf" },
+            { "value": "hobby-sports", "label": "Sports" },
+            { "value": "hobby-cooking", "label": "Cooking & Grilling" }
+          ],
+          "default": "hobby-travel"
+        },
+        { "type": "image_picker", "id": "custom_icon", "label": "Or upload custom icon (optional)" },
+        { "type": "url", "id": "link", "label": "Destination link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hobbies Icon Carousel",
+      "blocks": [
+        { "type": "hobby", "settings": { "title": "Traveling", "icon_name": "hobby-travel" } },
+        { "type": "hobby", "settings": { "title": "Reading", "icon_name": "hobby-reading" } },
+        { "type": "hobby", "settings": { "title": "Gardening", "icon_name": "hobby-garden" } },
+        { "type": "hobby", "settings": { "title": "Camping", "icon_name": "hobby-camping" } },
+        { "type": "hobby", "settings": { "title": "Golf", "icon_name": "hobby-golf" } },
+        { "type": "hobby", "settings": { "title": "Sports", "icon_name": "hobby-sports" } },
+        { "type": "hobby", "settings": { "title": "Cooking & Grilling", "icon_name": "hobby-cooking" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

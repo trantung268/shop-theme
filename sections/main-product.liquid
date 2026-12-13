@@ -1,0 +1,243 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section class="section-pad" data-product-section>
+  <div class="container">
+    <div class="product-layout">
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="product-gallery__main">
+          {%- if product.featured_media -%}
+            <img
+              src="{{ current_variant.featured_media | default: product.featured_media | image_url: width: 1200 }}"
+              alt="{{ product.title | escape }}"
+              data-product-main-image
+              fetchpriority="high"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <div class="product-gallery__thumbs">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                class="thumb-btn {% if forloop.first %}is-active{% endif %}"
+                data-thumb-src="{{ media | image_url: width: 1200 }}"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <img src="{{ media | image_url: width: 220 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Purchase Engine -->
+      <div class="product-details">
+        <div>
+          {%- if product.vendor != blank -%}
+            <div class="section-eyebrow" style="margin-bottom:6px;">{{ product.vendor }}</div>
+          {%- endif -%}
+          <h1 class="product-title">{{ product.title }}</h1>
+        </div>
+
+        <div class="price" style="font-size:1.35rem;">
+          <span data-product-price class="{% if current_variant.compare_at_price > current_variant.price %}price--sale{% endif %}">
+            {{ current_variant.price | money }}
+          </span>
+          <span
+            data-product-compare-price
+            class="price__compare"
+            style="{% unless current_variant.compare_at_price > current_variant.price %}display:none;{% endunless %}"
+          >
+            {{ current_variant.compare_at_price | money }}
+          </span>
+        </div>
+
+        {%- if section.settings.show_bundle_callout -%}
+          <div class="bundle-box">
+            <div class="bundle-tier">
+              <span>Buy 2 Items</span>
+              <strong>Save 10%</strong>
+            </div>
+            <div class="bundle-tier">
+              <span>Buy 3 Items</span>
+              <strong>Save 15%</strong>
+            </div>
+            <div class="bundle-tier">
+              <span>Buy 4+ Items</span>
+              <strong>Save 20%</strong>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- form 'product', product, data-product-form: '' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            {%- unless product.has_only_default_variant -%}
+              {%- for option in product.options_with_values -%}
+                {%- assign opt_lower = option.name | downcase -%}
+                <div class="option-group" data-option-group>
+                  <div class="option-group__head">
+                    <span>
+                      {{ option.name }}:
+                      <strong data-option-selected-value style="font-weight:500;text-transform:none;">{{ option.selected_value }}</strong>
+                    </span>
+                    {%- if opt_lower contains 'size' or opt_lower contains 'kích' -%}
+                      <button type="button" class="size-guide-trigger" data-dialog-open="SizeGuideDialog">
+                        {{ 'products.product.size_guide' | t }}
+                      </button>
+                    {%- endif -%}
+                  </div>
+                  <div class="option-pills">
+                    {%- for value in option.values -%}
+                      {%- assign opt_id = 'Option-' | append: section.id | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+                      <div class="option-pill">
+                        <input
+                          type="radio"
+                          id="{{ opt_id }}"
+                          name="options[{{ option.name | escape }}]"
+                          value="{{ value | escape }}"
+                          data-option-input
+                          {% if option.selected_value == value %}checked{% endif %}
+                        >
+                        <label for="{{ opt_id }}">{{ value }}</label>
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            {%- endunless -%}
+
+            {%- if section.settings.enable_pod_personalization -%}
+              <div class="pod-customizer">
+                <label for="PodCustomText-{{ section.id }}">
+                  {{ 'products.product.custom_text_label' | t }}
+                </label>
+                <input
+                  id="PodCustomText-{{ section.id }}"
+                  type="text"
+                  name="properties[Custom Print Text]"
+                  maxlength="40"
+                  class="pod-input"
+                  placeholder="{{ 'products.product.custom_text_placeholder' | t }}"
+                  data-pod-custom-input
+                >
+                <div class="pod-preview" data-pod-preview-box>
+                  <span>{{ 'products.product.custom_preview' | t }}</span>
+                  <strong class="pod-preview__text" data-pod-preview-text></strong>
+                </div>
+              </div>
+            {%- endif -%}
+
+            <div style="display:grid;gap:10px;">
+              <button
+                type="submit"
+                name="add"
+                class="btn btn-highlight btn-full"
+                data-add-to-cart-btn
+                {% unless current_variant.available %}disabled{% endunless %}
+              >
+                {%- if current_variant.available -%}
+                  {{ 'products.product.add_to_cart' | t }}
+                {%- else -%}
+                  {{ 'products.product.sold_out' | t }}
+                {%- endif -%}
+              </button>
+
+              {%- if section.settings.show_dynamic_checkout -%}
+                {{ form | payment_button }}
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endform -%}
+
+        <div class="pod-timeline">
+          {% render 'icon', icon: 'truck' %}
+          <span>{{ 'products.product.production_notice' | t }}</span>
+        </div>
+
+        {%- if product.description != blank -%}
+          <div style="color:var(--text-muted);font-size:0.94rem;">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        <div class="accordion-list">
+          <details class="accordion-item" open>
+            <summary>
+              <span>Fabric &amp; Print Specifications</span>
+              <span>+</span>
+            </summary>
+            <div class="accordion-item__body">
+              {{ section.settings.spec_accordion_text }}
+            </div>
+          </details>
+          <details class="accordion-item">
+            <summary>
+              <span>Fulfillment &amp; Worldwide Shipping</span>
+              <span>+</span>
+            </summary>
+            <div class="accordion-item__body">
+              {{ section.settings.shipping_accordion_text }}
+            </div>
+          </details>
+          <details class="accordion-item">
+            <summary>
+              <span>Care Instructions &amp; Quality Guarantee</span>
+              <span>+</span>
+            </summary>
+            <div class="accordion-item__body">
+              Machine wash cold, inside-out on gentle cycle with mild detergent. Tumble dry low or hang-dry for longest print life. Backed by our 30-day print quality guarantee.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-product-variants>
+    {{ product.variants | json }}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "POD Product Information",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_bundle_callout",
+      "label": "Show bundle / volume discount tiers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_pod_personalization",
+      "label": "Enable custom text personalization input",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout buttons (Shop Pay / Apple Pay)",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "spec_accordion_text",
+      "label": "Fabric & Print Specs text",
+      "default": "100% ring-spun combed cotton (280 GSM heavyweight). Pre-shrunk relaxed fit with double-needle stitched seams. Printed using eco-friendly OEKO-TEX® certified water-based DTG inks."
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_accordion_text",
+      "label": "Fulfillment & Shipping text",
+      "default": "Each item is printed fresh to order in 2–4 business days at our nearest fulfillment partner (US, EU, UK, AU). Standard tracked delivery takes 4–7 business days."
+    }
+  ]
+}
+{% endschema %}

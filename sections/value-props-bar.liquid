@@ -1,0 +1,55 @@
+<section class="value-bar" aria-label="Store guarantees">
+  <div class="container">
+    <div class="value-grid">
+      <div class="value-item">
+        <div class="value-icon">{% render 'icon', icon: 'sparkles' %}</div>
+        <div>
+          <h3>{{ section.settings.item_1_title }}</h3>
+          <p>{{ section.settings.item_1_text }}</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">{% render 'icon', icon: 'truck' %}</div>
+        <div>
+          <h3>{{ section.settings.item_2_title }}</h3>
+          <p>{{ section.settings.item_2_text }}</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">{% render 'icon', icon: 'refresh' %}</div>
+        <div>
+          <h3>{{ section.settings.item_3_title }}</h3>
+          <p>{{ section.settings.item_3_text }}</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">{% render 'icon', icon: 'shield' %}</div>
+        <div>
+          <h3>{{ section.settings.item_4_title }}</h3>
+          <p>{{ section.settings.item_4_text }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "POD Trust & Value Strip",
+  "settings": [
+    { "type": "text", "id": "item_1_title", "label": "Item 1 title", "default": "Printed on Demand" },
+    { "type": "text", "id": "item_1_text", "label": "Item 1 text", "default": "Freshly crafted to order with zero overproduction." },
+    { "type": "text", "id": "item_2_title", "label": "Item 2 title", "default": "Global Fulfillment" },
+    { "type": "text", "id": "item_2_text", "label": "Item 2 text", "default": "Printed & shipped fast from US, EU & UK hubs." },
+    { "type": "text", "id": "item_3_title", "label": "Item 3 title", "default": "30-Day Print Guarantee" },
+    { "type": "text", "id": "item_3_text", "label": "Item 3 text", "default": "Free replacement for any print or transit defect." },
+    { "type": "text", "id": "item_4_title", "label": "Item 4 title", "default": "Secure Checkout" },
+    { "type": "text", "id": "item_4_text", "label": "Item 4 text", "default": "Encrypted payments via Shop Pay, Apple Pay & cards." }
+  ],
+  "presets": [
+    {
+      "name": "POD Trust & Value Strip"
+    }
+  ]
+}
+{% endschema %}

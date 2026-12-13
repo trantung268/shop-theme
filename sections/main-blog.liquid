@@ -1,0 +1,39 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">JOURNAL &amp; LOOKBOOK</div>
+        <h1 class="section-title">{{ blog.title }}</h1>
+      </div>
+    </div>
+
+    {%- paginate blog.articles by 9 -%}
+      <div class="ugc-grid">
+        {%- for article in blog.articles -%}
+          <article class="review-card" style="padding:0;overflow:hidden;">
+            {%- if article.image -%}
+              <a href="{{ article.url }}">
+                <img src="{{ article.image | image_url: width: 720 }}" alt="{{ article.title | escape }}" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy">
+              </a>
+            {%- endif -%}
+            <div style="padding:20px;display:flex;flex-direction:column;gap:10px;flex:1;">
+              <div style="font-size:0.76rem;color:var(--text-muted);">{{ article.published_at | date: '%b %d, %Y' }}</div>
+              <h2 style="font-size:1.15rem;"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">{{ article.excerpt_or_content | strip_html | truncate: 110 }}</p>
+              <a href="{{ article.url }}" style="margin-top:auto;font-weight:700;font-size:0.84rem;color:var(--highlight);">
+                {{ 'blogs.article.read_more' | t }} &rarr;
+              </a>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog Listing",
+  "settings": []
+}
+{% endschema %}

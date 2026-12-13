@@ -1,0 +1,184 @@
+{
+  "sections": {
+    "hero_slider": {
+      "type": "hero-slider",
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "🎄 LAST CALL - ORDER BY DEC 14",
+            "heading": "Last-Minute Christmas Gifts",
+            "subtext": "Don't let their perfect gift arrive too late. Made in the USA, personalized just for them. Order by Dec 14 for Christmas delivery!",
+            "cta_label": "Shop Last-Minute Gifts"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "PERSONALIZED BEST SELLERS",
+            "heading": "Gifts Made Just For Them",
+            "subtext": "Customize names, dates, and heartfelt photos on ornaments, mugs, blankets, and apparel printed fresh to order.",
+            "cta_label": "Explore Best Sellers"
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "WARM & COZY DROPS",
+            "heading": "Cozy Winter Favorites",
+            "subtext": "Wrap your loved ones in custom hooded blankets, funny photo socks, and festive family pajamas.",
+            "cta_label": "Shop Winter Cozy"
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": {}
+    },
+    "recipients": {
+      "type": "recipient-pills",
+      "blocks": {
+        "r1": { "type": "recipient", "settings": { "label": "Couples" } },
+        "r2": { "type": "recipient", "settings": { "label": "Kids" } },
+        "r3": { "type": "recipient", "settings": { "label": "Pet Lovers" } },
+        "r4": { "type": "recipient", "settings": { "label": "Besties" } },
+        "r5": { "type": "recipient", "settings": { "label": "Mom/Grandma" } },
+        "r6": { "type": "recipient", "settings": { "label": "Dad/Grandpa" } },
+        "r7": { "type": "recipient", "settings": { "label": "Coworkers" } },
+        "r8": { "type": "recipient", "settings": { "label": "Memorial" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+      "settings": {
+        "heading": "Who Are You Shopping For Today?"
+      }
+    },
+    "occasions": {
+      "type": "occasion-carousel",
+      "blocks": {
+        "o1": { "type": "occasion", "settings": { "title": "Christmas" } },
+        "o2": { "type": "occasion", "settings": { "title": "Hanukkah" } },
+        "o3": { "type": "occasion", "settings": { "title": "Winter" } },
+        "o4": { "type": "occasion", "settings": { "title": "Anniversary" } },
+        "o5": { "type": "occasion", "settings": { "title": "Birthday" } },
+        "o6": { "type": "occasion", "settings": { "title": "New Baby" } },
+        "o7": { "type": "occasion", "settings": { "title": "Housewarming" } },
+        "o8": { "type": "occasion", "settings": { "title": "Retirement" } }
+      },
+      "block_order": ["o1", "o2", "o3", "o4", "o5", "o6", "o7", "o8"],
+      "settings": {
+        "heading": "Shop By Occasion"
+      }
+    },
+    "trust_badges": {
+      "type": "trust-badges",
+      "settings": {
+        "heading": "Shop With Confidence"
+      }
+    },
+    "trending": {
+      "type": "trending-grid",
+      "settings": {
+        "heading": "Top Trending Gifts",
+        "products_to_show": 10,
+        "cta_label": "See All Trending"
+      }
+    },
+    "popular_categories": {
+      "type": "popular-categories",
+      "blocks": {
+        "p1": { "type": "category", "settings": { "title": "Christmas Ornaments" } },
+        "p2": { "type": "category", "settings": { "title": "Funny Socks" } },
+        "p3": { "type": "category", "settings": { "title": "Warm & Cozy" } },
+        "p4": { "type": "category", "settings": { "title": "Custom Photo Gifts" } },
+        "p5": { "type": "category", "settings": { "title": "For Pet Lovers" } },
+        "p6": { "type": "category", "settings": { "title": "Sale", "is_sale_card": true, "sale_badge_text": "UP TO 40%" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6"],
+      "settings": {
+        "heading": "Popular Category"
+      }
+    },
+    "hobbies": {
+      "type": "hobbies-carousel",
+      "blocks": {
+        "h1": { "type": "hobby", "settings": { "title": "Traveling", "icon_name": "hobby-travel" } },
+        "h2": { "type": "hobby", "settings": { "title": "Reading", "icon_name": "hobby-reading" } },
+        "h3": { "type": "hobby", "settings": { "title": "Gardening", "icon_name": "hobby-garden" } },
+        "h4": { "type": "hobby", "settings": { "title": "Camping", "icon_name": "hobby-camping" } },
+        "h5": { "type": "hobby", "settings": { "title": "Golf", "icon_name": "hobby-golf" } },
+        "h6": { "type": "hobby", "settings": { "title": "Sports", "icon_name": "hobby-sports" } },
+        "h7": { "type": "hobby", "settings": { "title": "Cooking & Grilling", "icon_name": "hobby-cooking" } }
+      },
+      "block_order": ["h1", "h2", "h3", "h4", "h5", "h6", "h7"],
+      "settings": {
+        "heading": "What's Your Loved One Into?"
+      }
+    },
+    "seasonal_christmas": {
+      "type": "seasonal-showcase",
+      "settings": {
+        "heading": "Christmas",
+        "banner_cta": "Shop Christmas Now"
+      }
+    },
+    "seasonal_winter": {
+      "type": "seasonal-showcase",
+      "settings": {
+        "heading": "Warm & Cozy Winter",
+        "banner_cta": "Make Winter Warm & Cozy"
+      }
+    },
+    "new_arrivals": {
+      "type": "new-arrivals-band",
+      "blocks": {
+        "l1": { "type": "product_line", "settings": { "title": "LED Tree Lights" } },
+        "l2": { "type": "product_line", "settings": { "title": "Wireless Bottle Lamp" } },
+        "l3": { "type": "product_line", "settings": { "title": "Velvet Favor Bag" } },
+        "l4": { "type": "product_line", "settings": { "title": "Custom Chair Cover" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4"],
+      "settings": {
+        "heading": "New Arrivals",
+        "cta_label": "View All New Arrivals"
+      }
+    },
+    "customer_reviews": {
+      "type": "reviews-carousel",
+      "blocks": {
+        "rv1": { "type": "review", "settings": { "author": "Emily R.", "quote": "My mom teared up opening her personalized mug. The photo print quality is crystal clear and arrived earlier than expected!" } },
+        "rv2": { "type": "review", "settings": { "author": "Michael D.", "quote": "Got matching custom Christmas pajamas and ornaments for the whole family. Everything fit great and feels super soft." } },
+        "rv3": { "type": "review", "settings": { "author": "Jessica T.", "quote": "The custom pet portrait hooded blanket is my new favorite cozy item. Already ordered two more as gifts!" } },
+        "rv4": { "type": "review", "settings": { "author": "Daniel K.", "quote": "Easy personalization process, fast USA production, and thoughtful packaging. Definitely my go-to gift store." } },
+        "rv5": { "type": "review", "settings": { "author": "Lauren W.", "quote": "Amazing quality and customer support helped me adjust my custom name spelling within minutes!" } }
+      },
+      "block_order": ["rv1", "rv2", "rv3", "rv4", "rv5"],
+      "settings": {
+        "heading": "Trusted by 2.5M+ Customers",
+        "subheading": "4.9/5 from 62,167+ verified reviews",
+        "cta_label": "See All Reviews"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter-drop",
+      "settings": {
+        "heading": "UNLOCK YOUR 10% OFF!",
+        "subtext": "Join us for exclusive savings, early access to limited-time deals & fresh gift ideas.",
+        "placeholder": "Enter your email address",
+        "button_label": "Subscribe!"
+      }
+    }
+  },
+  "order": [
+    "hero_slider",
+    "recipients",
+    "occasions",
+    "trust_badges",
+    "trending",
+    "popular_categories",
+    "hobbies",
+    "seasonal_christmas",
+    "seasonal_winter",
+    "new_arrivals",
+    "customer_reviews",
+    "newsletter"
+  ]
+}

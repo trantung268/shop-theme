@@ -1,0 +1,257 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "VELO POD — Gift & Personalization",
+    "theme_version": "2.0.0",
+    "theme_author": "VELO Commerce Studio",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/en"
+  },
+  {
+    "name": "Brand & Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Identity"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Recommended 32x32px PNG"
+      },
+      {
+        "type": "header",
+        "content": "Color Palette (Warm Gift POD Style)"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Card & surface background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_alt",
+        "label": "Warm peach / cream accent band",
+        "default": "#FFF2E6"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Primary text & navy headings",
+        "default": "#0F233C"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Secondary / muted text",
+        "default": "#556274"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Secondary button / dark navy accent",
+        "default": "#0F233C"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_text",
+        "label": "Text on dark accent",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_highlight",
+        "label": "Primary CTA & star accent (Burnt Orange)",
+        "default": "#E66F33"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Borders & dividers",
+        "default": "#E6E8EC"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_bg",
+        "label": "Footer dark navy background",
+        "default": "#0F233C"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_text",
+        "label": "Footer light text",
+        "default": "#F7F8FA"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font (Classic Serif recommended)",
+        "default": "playfair_display_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body & UI font (Clean Sans recommended)",
+        "default": "poppins_n4"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "min": 90,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "label": "Heading size scale",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "body_size",
+        "min": 13,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "label": "Base body font size",
+        "default": 14
+      }
+    ]
+  },
+  {
+    "name": "Layout & Product Cards",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1160,
+        "max": 1520,
+        "step": 40,
+        "unit": "px",
+        "label": "Maximum container width",
+        "default": 1320
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "label": "Card corner radius",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "min": 0,
+        "max": 99,
+        "step": 3,
+        "unit": "px",
+        "label": "Button corner radius",
+        "default": 99
+      },
+      {
+        "type": "select",
+        "id": "product_card_ratio",
+        "label": "Product card image aspect ratio",
+        "options": [
+          { "value": "1 / 1", "label": "Square (1:1) — Wander Prints Gift Standard" },
+          { "value": "4 / 5", "label": "Editorial (4:5)" },
+          { "value": "3 / 4", "label": "Portrait (3:4)" }
+        ],
+        "default": "1 / 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_hover_image",
+        "label": "Show secondary mockup image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_color_swatches",
+        "label": "Show color swatches on product cards",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_quick_add",
+        "label": "Enable Quick Add button on product cards",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_floating_help",
+        "label": "Show floating Help button at bottom-right",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "floating_help_url",
+        "label": "Floating Help button link"
+      }
+    ]
+  },
+  {
+    "name": "POD Cart Drawer & Upsell",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Use slide-out cart drawer",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_free_shipping_bar",
+        "label": "Show free shipping progress bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold (in store currency)",
+        "default": 75
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_note",
+        "label": "Enable gift message / order note",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "cart_upsell_collection",
+        "label": "Cart drawer upsell collection"
+      },
+      {
+        "type": "text",
+        "id": "cart_upsell_heading",
+        "label": "Cart upsell heading",
+        "default": "Complete Your Gift"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      { "type": "url", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube URL" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok URL" },
+      { "type": "url", "id": "social_pinterest", "label": "Pinterest URL" }
+    ]
+  }
+]

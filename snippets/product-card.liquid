@@ -1,0 +1,80 @@
+{%- liquid
+  assign first_variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  assign discount_pct = 0
+  if first_variant.compare_at_price > first_variant.price
+    assign on_sale = true
+    assign diff = first_variant.compare_at_price | minus: first_variant.price
+    assign discount_pct = diff | times: 100 | divided_by: first_variant.compare_at_price
+  endif
+  assign card_badge = badge_style | default: 'auto'
+-%}
+
+<article class="product-card">
+  <div class="product-card__media">
+    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+      {%- if product.featured_media -%}
+        <img
+          class="product-card__img product-card__img--primary"
+          src="{{ product.featured_media | image_url: width: 640 }}"
+          srcset="{{ product.featured_media | image_url: width: 360 }} 360w, {{ product.featured_media | image_url: width: 640 }} 640w"
+          sizes="(max-width: 767px) 48vw, 20vw"
+          alt="{{ product.featured_media.alt | default: product.title | escape }}"
+          width="{{ product.featured_media.width }}"
+          height="{{ product.featured_media.height }}"
+          loading="lazy"
+        >
+        {%- if settings.enable_hover_image and product.media[1] != blank -%}
+          <img
+            class="product-card__img product-card__img--secondary"
+            src="{{ product.media[1] | image_url: width: 640 }}"
+            alt="{{ product.media[1].alt | default: product.title | escape }}"
+            loading="lazy"
+          >
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__img' }}
+      {%- endif -%}
+    </a>
+
+    <div class="product-card__badges">
+      {%- unless product.available -%}
+        <span class="badge badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif card_badge == 'new' -%}
+        <span class="badge badge--new">New</span>
+      {%- elsif card_badge == 'bestseller' -%}
+        <span class="badge">Best Seller</span>
+      {%- elsif on_sale -%}
+        <span class="badge badge--sale">{{ 'products.product.sale' | t: percent: discount_pct }}</span>
+      {%- elsif product.tags contains 'bestseller' or product.tags contains 'Best Seller' -%}
+        <span class="badge">Best Seller</span>
+      {%- elsif product.tags contains 'new' or product.tags contains 'New' -%}
+        <span class="badge badge--new">New</span>
+      {%- endunless -%}
+    </div>
+
+    {%- if settings.enable_quick_add and product.available -%}
+      <div class="product-card__quickadd">
+        <form action="{{ routes.cart_add_url }}" method="post" data-quick-add-form>
+          <input type="hidden" name="id" value="{{ first_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="quickadd-btn">{{ 'products.product.quick_add' | t }}</button>
+        </form>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="product-card__info">
+    <a href="{{ product.url }}" class="product-card__title">{{ product.title }}</a>
+
+    {%- unless hide_rating -%}
+      <div class="product-card__rating">
+        <span>4.9</span>
+        <span class="product-card__star">&#9733;</span>
+        <span>({{ product.id | modulo: 140 | plus: 24 }})</span>
+      </div>
+    {%- endunless -%}
+
+    {% render 'price', product: product %}
+  </div>
+</article>

@@ -1,0 +1,62 @@
+<dialog id="SizeGuideDialog" class="velo-dialog" aria-labelledby="SizeGuideTitle">
+  <div class="velo-dialog__head">
+    <h3 id="SizeGuideTitle" style="font-size:1.15rem;">{{ 'products.product.size_guide' | t }} — Unisex Heavyweight Fit</h3>
+    <button type="button" class="icon-btn" data-dialog-close aria-label="{{ 'general.accessibility.close' | t }}">
+      {% render 'icon', icon: 'close' %}
+    </button>
+  </div>
+  <div class="velo-dialog__body">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+        Pre-shrunk relaxed streetwear fit. Size up for an oversized boxy silhouette.
+      </p>
+      <div class="unit-toggle" role="group" aria-label="Unit toggle">
+        <button type="button" class="is-active" data-size-unit="in">IN</button>
+        <button type="button" data-size-unit="cm">CM</button>
+      </div>
+    </div>
+
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>Size</th>
+          <th>Chest Width</th>
+          <th>Body Length</th>
+          <th>Shoulder</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>S</strong></td>
+          <td data-in='19.5"' data-cm="49.5 cm">19.5"</td>
+          <td data-in='27.5"' data-cm="70.0 cm">27.5"</td>
+          <td data-in='18.0"' data-cm="45.7 cm">18.0"</td>
+        </tr>
+        <tr>
+          <td><strong>M</strong></td>
+          <td data-in='21.5"' data-cm="54.6 cm">21.5"</td>
+          <td data-in='28.5"' data-cm="72.4 cm">28.5"</td>
+          <td data-in='19.5"' data-cm="49.5 cm">19.5"</td>
+        </tr>
+        <tr>
+          <td><strong>L</strong></td>
+          <td data-in='23.5"' data-cm="59.7 cm">23.5"</td>
+          <td data-in='29.5"' data-cm="75.0 cm">29.5"</td>
+          <td data-in='21.0"' data-cm="53.3 cm">21.0"</td>
+        </tr>
+        <tr>
+          <td><strong>XL</strong></td>
+          <td data-in='25.5"' data-cm="64.8 cm">25.5"</td>
+          <td data-in='30.5"' data-cm="77.5 cm">30.5"</td>
+          <td data-in='22.5"' data-cm="57.2 cm">22.5"</td>
+        </tr>
+        <tr>
+          <td><strong>2XL</strong></td>
+          <td data-in='27.5"' data-cm="69.8 cm">27.5"</td>
+          <td data-in='31.5"' data-cm="80.0 cm">31.5"</td>
+          <td data-in='24.0"' data-cm="61.0 cm">24.0"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</dialog>

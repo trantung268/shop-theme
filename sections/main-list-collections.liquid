@@ -1,0 +1,36 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">ALL DROPS</div>
+        <h1 class="section-title">{{ 'collections.general.all_collections' | t }}</h1>
+      </div>
+    </div>
+
+    <div class="collection-grid collection-grid--3">
+      {%- for collection in collections -%}
+        <a href="{{ collection.url }}" class="collection-tile">
+          {%- if collection.featured_image -%}
+            <img class="collection-tile__img" src="{{ collection.featured_image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" loading="lazy">
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'collection-tile__img' }}
+          {%- endif -%}
+          <div class="collection-tile__scrim"></div>
+          <div class="collection-tile__body">
+            <h2 class="collection-tile__title">{{ collection.title }}</h2>
+            <div class="collection-tile__meta">
+              {{ 'collections.general.products_count' | t: count: collection.products_count }}
+            </div>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "List Collections",
+  "settings": []
+}
+{% endschema %}

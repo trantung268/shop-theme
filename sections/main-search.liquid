@@ -1,0 +1,42 @@
+<section class="section-pad">
+  <div class="container">
+    <div style="max-width:640px;margin-bottom:36px;">
+      <h1 class="section-title" style="margin-bottom:18px;">{{ 'general.search.title' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:10px;">
+        <input type="search" name="q" value="{{ search.terms | escape }}" class="pod-input" placeholder="{{ 'general.search.placeholder' | t }}">
+        <button type="submit" class="btn btn-primary">{{ 'general.search.submit' | t }}</button>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <p style="color:var(--text-muted);margin-bottom:24px;">
+          {{ 'general.search.results_count' | t: count: search.results_count, terms: search.terms }}
+        </p>
+        <div class="product-grid product-grid--4">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item, show_vendor: false %}
+            {%- else -%}
+              <article class="review-card">
+                <a href="{{ item.url }}" style="font-weight:700;font-size:1.05rem;">{{ item.title }}</a>
+                <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">{{ item.content | strip_html | truncate: 120 }}</p>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p style="color:var(--text-muted);">
+          {{ 'general.search.no_results' | t: terms: search.terms }}
+        </p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": []
+}
+{% endschema %}

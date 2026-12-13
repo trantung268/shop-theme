@@ -1,0 +1,127 @@
+<div id="CartDrawer" class="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}">
+  <div class="drawer-backdrop" data-cart-close></div>
+  <div class="cart-drawer__panel">
+    <div class="cart-drawer__header">
+      <h2 style="font-size:1.15rem;">{{ 'cart.general.title' | t }} (<span data-cart-count data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>)</h2>
+      <button type="button" class="icon-btn" data-cart-close aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+
+    {%- if settings.enable_free_shipping_bar -%}
+      {%- assign threshold_cents = settings.free_shipping_threshold | times: 100 -%}
+      {%- assign progress_pct = cart.total_price | times: 100 | divided_by: threshold_cents -%}
+      {%- if progress_pct > 100 -%}{%- assign progress_pct = 100 -%}{%- endif -%}
+      <div class="shipping-bar">
+        <div data-shipping-text>
+          {%- if cart.total_price >= threshold_cents -%}
+            {{ 'cart.general.free_shipping_unlocked' | t }}
+          {%- else -%}
+            {%- assign remaining = threshold_cents | minus: cart.total_price | money -%}
+            {{ 'cart.general.free_shipping_remaining' | t: amount: remaining }}
+          {%- endif -%}
+        </div>
+        <div class="shipping-bar__track">
+          <div class="shipping-bar__fill" data-shipping-fill style="width: {{ progress_pct }}%;"></div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="cart-drawer__body">
+      <div data-cart-items>
+        {%- if cart.item_count == 0 -%}
+          <div style="text-align:center;padding:42px 12px;color:var(--text-muted);">
+            {{ 'cart.general.empty' | t }}
+          </div>
+        {%- else -%}
+          {%- for item in cart.items -%}
+            <div class="cart-item" data-cart-key="{{ item.key }}">
+              <a href="{{ item.url }}">
+                {%- if item.image -%}
+                  <img class="cart-item__img" src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div>
+                <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <div class="cart-item__meta">{{ item.variant.title }}</div>
+                {%- endunless -%}
+                {%- for prop in item.properties -%}
+                  {%- assign first_char = prop.first | slice: 0 -%}
+                  {%- if prop.last != blank and first_char != '_' -%}
+                    <div class="cart-item__meta"><strong>{{ prop.first }}:</strong> {{ prop.last }}</div>
+                  {%- endif -%}
+                {%- endfor -%}
+                <div class="cart-item__actions">
+                  <span style="font-size:0.84rem;color:var(--text-muted);">Qty: {{ item.quantity }}</span>
+                  <strong>{{ item.final_line_price | money }}</strong>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- if settings.cart_upsell_collection != blank -%}
+        {%- assign upsell_col = collections[settings.cart_upsell_collection] -%}
+        {%- if upsell_col and upsell_col.products_count > 0 -%}
+          <div style="margin-top:8px;padding-top:16px;border-top:1px solid var(--border);">
+            <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">
+              {{ settings.cart_upsell_heading | default: 'Complete the Drop' }}
+            </div>
+            <div style="display:grid;gap:10px;">
+              {%- for up in upsell_col.products limit: 2 -%}
+                {%- if up.available -%}
+                  <div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:var(--surface-alt);">
+                    {%- if up.featured_image -%}
+                      <img src="{{ up.featured_image | image_url: width: 100 }}" alt="{{ up.title | escape }}" style="width:48px;height:58px;object-fit:cover;border-radius:6px;" loading="lazy">
+                    {%- endif -%}
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:0.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ up.title }}</div>
+                      <div style="font-size:0.8rem;color:var(--text-muted);">{{ up.price | money }}</div>
+                    </div>
+                    <form action="{{ routes.cart_add_url }}" method="post" data-quick-add-form>
+                      <input type="hidden" name="id" value="{{ up.selected_or_first_available_variant.id }}">
+                      <button type="submit" class="btn btn-primary" style="min-height:34px;padding:4px 12px;font-size:0.72rem;">+ Add</button>
+                    </form>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if settings.enable_cart_note -%}
+        <div style="margin-top:auto;">
+          <label for="CartDrawerNote" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:6px;">
+            {{ 'cart.general.note_label' | t }}
+          </label>
+          <textarea
+            id="CartDrawerNote"
+            class="pod-input"
+            rows="2"
+            data-cart-note
+            placeholder="{{ 'cart.general.note_placeholder' | t }}"
+          >{{ cart.note }}</textarea>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-subtotal">
+        <span>{{ 'cart.general.subtotal' | t }}</span>
+        <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+      </div>
+      <p style="margin:0;font-size:0.78rem;color:var(--text-muted);">{{ 'cart.general.taxes_and_shipping' | t }}</p>
+      <form action="{{ routes.cart_url }}" method="post" style="display:grid;gap:8px;">
+        <button type="submit" name="checkout" class="btn btn-highlight btn-full">
+          {{ 'cart.general.checkout' | t }}
+        </button>
+        <a href="{{ routes.cart_url }}" class="btn btn-outline btn-full">
+          {{ 'cart.general.view_cart' | t }}
+        </a>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<section class="wp-hero-wrap">
+  <div class="container">
+    <div class="wp-hero" data-hero-slider>
+      {%- for block in section.blocks -%}
+        <div class="wp-hero__slide {% if forloop.first %}is-active{% endif %}" data-hero-slide {{ block.shopify_attributes }}>
+          <div class="wp-hero__media">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 1400 }}"
+                alt="{{ block.settings.image.alt | default: block.settings.heading | escape }}"
+                {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+              >
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+
+          <div class="wp-hero__panel">
+            {%- if block.settings.eyebrow != blank -%}
+              <div class="wp-hero__eyebrow">{{ block.settings.eyebrow }}</div>
+            {%- endif -%}
+            <h2 class="wp-hero__title">{{ block.settings.heading }}</h2>
+            <div class="wp-hero__divider"></div>
+            {%- if block.settings.subtext != blank -%}
+              <p class="wp-hero__text">{{ block.settings.subtext }}</p>
+            {%- endif -%}
+            {%- if block.settings.cta_label != blank -%}
+              <a href="{{ block.settings.cta_link | default: routes.all_products_collection_url }}" class="btn btn-highlight">
+                {{ block.settings.cta_label }}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+
+      {%- if section.blocks.size > 1 -%}
+        <button type="button" class="carousel-arrow carousel-arrow--float carousel-arrow--prev" style="left:14px;" data-hero-prev aria-label="Previous slide">
+          {% render 'icon', icon: 'chevron-left' %}
+        </button>
+        <button type="button" class="carousel-arrow carousel-arrow--float carousel-arrow--next" style="right:14px;" data-hero-next aria-label="Next slide">
+          {% render 'icon', icon: 'chevron-right' %}
+        </button>
+        <div class="wp-hero__dots">
+          {%- for block in section.blocks -%}
+            <button type="button" class="wp-hero__dot {% if forloop.first %}is-active{% endif %}" data-hero-dot aria-label="Slide {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Split Slider",
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Hero Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Left lifestyle image (60%)" },
+        { "type": "text", "id": "eyebrow", "label": "Orange eyebrow label", "default": "🎄 LAST CALL - ORDER BY DEC 14" },
+        { "type": "text", "id": "heading", "label": "Serif headline", "default": "Last-Minute Christmas Gifts" },
+        { "type": "textarea", "id": "subtext", "label": "Description", "default": "Don't let their perfect gift arrive too late. Made in the USA, personalized just for them. Order by Dec 14 for Christmas delivery!" },
+        { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop Last-Minute Gifts" },
+        { "type": "url", "id": "cta_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Split Slider",
+      "blocks": [
+        { "type": "slide" },
+        {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "PERSONALIZED BEST SELLERS",
+            "heading": "Gifts Made Just For Them",
+            "subtext": "Customize names, dates, and heartfelt photos on ornaments, mugs, blankets, and apparel printed fresh to order.",
+            "cta_label": "Explore Best Sellers"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "NEW ARRIVALS",
+            "heading": "Warm & Cozy Winter Drops",
+            "subtext": "Wrap your loved ones in custom hooded blankets, funny photo socks, and festive family pajamas.",
+            "cta_label": "Shop Winter Cozy"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

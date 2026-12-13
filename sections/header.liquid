@@ -1,0 +1,224 @@
+<header class="site-header {% if section.settings.sticky_header %}site-header--sticky{% endif %}">
+  <div class="container">
+    <div class="header-top">
+      <div class="header-brand">
+        <button type="button" class="icon-btn mobile-menu-toggle" data-mobile-menu-open aria-label="{{ 'general.accessibility.menu' | t }}">
+          {% render 'icon', icon: 'menu' %}
+        </button>
+
+        <a href="{{ routes.root_url }}" class="header-logo">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 320 }}"
+              alt="{{ shop.name | escape }}"
+              style="max-width: {{ section.settings.logo_width }}px; height: auto;"
+              width="{{ section.settings.logo_width }}"
+              height="{{ section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round }}"
+            >
+          {%- else -%}
+            <span>{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+
+      <div class="header-search">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="header-search__form">
+          <input type="hidden" name="type" value="product">
+          <label for="HeaderSearchInput" class="visually-hidden">{{ 'general.search.title' | t }}</label>
+          <input
+            id="HeaderSearchInput"
+            type="search"
+            name="q"
+            class="header-search__input"
+            placeholder="{{ section.settings.search_placeholder | default: 'Search for the perfect gifts' }}"
+          >
+          <button type="submit" class="header-search__btn" aria-label="{{ 'general.search.submit' | t }}">
+            {% render 'icon', icon: 'search' %}
+          </button>
+        </form>
+      </div>
+
+      <div class="header-utilities">
+        <span class="currency-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="border-radius:50%;flex-shrink:0;">
+            <clipPath id="usFlagClip"><circle cx="12" cy="12" r="12"/></clipPath>
+            <g clip-path="url(#usFlagClip)">
+              <rect width="24" height="24" fill="#ffffff"/>
+              <rect y="0" width="24" height="2" fill="#b22234"/>
+              <rect y="4" width="24" height="2" fill="#b22234"/>
+              <rect y="8" width="24" height="2" fill="#b22234"/>
+              <rect y="12" width="24" height="2" fill="#b22234"/>
+              <rect y="16" width="24" height="2" fill="#b22234"/>
+              <rect y="20" width="24" height="2" fill="#b22234"/>
+              <rect width="11" height="12" fill="#3c3b6e"/>
+            </g>
+          </svg>
+          <span>{{ cart.currency.symbol }} {{ cart.currency.iso_code }}</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+
+        {%- if section.settings.track_order_label != blank -%}
+          <a href="{{ section.settings.track_order_url | default: routes.account_url }}" class="header-util-link">
+            {% render 'icon', icon: 'truck' %}
+            <span>{{ section.settings.track_order_label }}</span>
+          </a>
+        {%- endif -%}
+
+        <button type="button" class="icon-btn mobile-menu-toggle" data-dialog-open="SearchDialog" aria-label="{{ 'general.accessibility.search' | t }}">
+          {% render 'icon', icon: 'search' %}
+        </button>
+
+        <a href="{{ routes.account_url }}" class="icon-btn" aria-label="{{ 'general.accessibility.account' | t }}">
+          {% render 'icon', icon: 'user' %}
+        </a>
+
+        <a href="{{ routes.cart_url }}" class="icon-btn" data-cart-open aria-label="{{ 'general.accessibility.cart' | t }}">
+          {% render 'icon', icon: 'bag' %}
+          <span class="cart-badge" data-cart-count data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-nav-bar">
+    <div class="container">
+      <nav class="header-nav" aria-label="Main navigation">
+        {%- if section.settings.use_shopify_menu and linklists[section.settings.menu].links.size > 0 -%}
+          {%- for link in linklists[section.settings.menu].links -%}
+            <a href="{{ link.url }}" class="header-nav__link {% if link.active %}is-active{% endif %}">
+              {{ link.title }}
+            </a>
+          {%- endfor -%}
+        {%- elsif section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <a href="{{ block.settings.url | default: routes.all_products_collection_url }}" class="header-nav__link" {{ block.shopify_attributes }}>
+              {{ block.settings.label }}
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.all_products_collection_url }}" class="header-nav__link">Christmas</a>
+          <a href="{{ routes.collections_url }}" class="header-nav__link">Occasions</a>
+          <a href="{{ routes.collections_url }}" class="header-nav__link">Recipients</a>
+          <a href="{{ routes.collections_url }}" class="header-nav__link">Hobbies</a>
+          <a href="{{ routes.all_products_collection_url }}" class="header-nav__link">Clothing &amp; Jewelry</a>
+          <a href="{{ routes.all_products_collection_url }}" class="header-nav__link">Home &amp; Kitchen</a>
+          <a href="{{ routes.all_products_collection_url }}" class="header-nav__link">Drinkware &amp; Barware</a>
+          <a href="{{ routes.all_products_collection_url }}" class="header-nav__link">Accessories</a>
+          <a href="{{ routes.all_products_collection_url }}" class="header-nav__link">Best Sellers</a>
+          <a href="{{ routes.all_products_collection_url }}" class="header-nav__link">New Arrivals</a>
+        {%- endif -%}
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div id="MobileDrawer" class="mobile-drawer" aria-label="Mobile menu">
+  <div class="drawer-backdrop" data-mobile-menu-close></div>
+  <div class="mobile-drawer__panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span class="header-logo">{{ shop.name }}</span>
+      <button type="button" class="icon-btn" data-mobile-menu-close aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+    <nav class="mobile-drawer__links">
+      {%- if section.settings.use_shopify_menu and linklists[section.settings.menu].links.size > 0 -%}
+        {%- for link in linklists[section.settings.menu].links -%}
+          <a href="{{ link.url }}" class="mobile-drawer__link">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- elsif section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.url | default: routes.all_products_collection_url }}" class="mobile-drawer__link">{{ block.settings.label }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}" class="mobile-drawer__link">Christmas</a>
+        <a href="{{ routes.collections_url }}" class="mobile-drawer__link">Occasions</a>
+        <a href="{{ routes.collections_url }}" class="mobile-drawer__link">Recipients</a>
+        <a href="{{ routes.collections_url }}" class="mobile-drawer__link">Hobbies</a>
+        <a href="{{ routes.all_products_collection_url }}" class="mobile-drawer__link">Clothing &amp; Jewelry</a>
+        <a href="{{ routes.all_products_collection_url }}" class="mobile-drawer__link">Home &amp; Kitchen</a>
+        <a href="{{ routes.all_products_collection_url }}" class="mobile-drawer__link">Drinkware &amp; Barware</a>
+        <a href="{{ routes.all_products_collection_url }}" class="mobile-drawer__link">Accessories</a>
+        <a href="{{ routes.all_products_collection_url }}" class="mobile-drawer__link">Best Sellers</a>
+        <a href="{{ routes.all_products_collection_url }}" class="mobile-drawer__link">New Arrivals</a>
+      {%- endif -%}
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 80,
+      "max": 240,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo width",
+      "default": 150
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search bar placeholder",
+      "default": "Search for the perfect gifts"
+    },
+    {
+      "type": "text",
+      "id": "track_order_label",
+      "label": "Track Order link label",
+      "default": "Track Order"
+    },
+    {
+      "type": "url",
+      "id": "track_order_url",
+      "label": "Track Order URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_shopify_menu",
+      "label": "Use Shopify Admin Navigation menu instead of blocks below",
+      "default": false
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Shopify Navigation menu (when enabled above)",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Enable sticky header",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_item",
+      "name": "Menu item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Menu label",
+          "default": "Christmas"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Menu link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

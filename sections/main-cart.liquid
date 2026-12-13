@@ -1,0 +1,88 @@
+<section class="section-pad">
+  <div class="container" style="max-width:960px;">
+    <h1 class="section-title" style="margin-bottom:28px;">{{ 'cart.general.title' | t }}</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div style="padding:56px 24px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--card-radius);">
+        <p style="color:var(--text-muted);margin:0 0 22px;">{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">
+          {{ 'cart.general.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:28px;">
+          {%- for item in cart.items -%}
+            <div class="cart-item" style="background:var(--surface);padding:16px;border:1px solid var(--border);border-radius:var(--card-radius);">
+              <a href="{{ item.url }}">
+                {%- if item.image -%}
+                  <img class="cart-item__img" src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}">
+                {%- endif -%}
+              </a>
+              <div style="display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <div class="cart-item__meta">{{ item.variant.title }}</div>
+                  {%- endunless -%}
+                  {%- for prop in item.properties -%}
+                    {%- assign first_char = prop.first | slice: 0 -%}
+                    {%- if prop.last != blank and first_char != '_' -%}
+                      <div class="cart-item__meta"><strong>{{ prop.first }}:</strong> {{ prop.last }}</div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+                <div class="cart-item__actions">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <label for="updates_{{ item.key }}" class="visually-hidden">{{ 'products.product.quantity' | t }}</label>
+                    <input
+                      type="number"
+                      name="updates[]"
+                      id="updates_{{ item.key }}"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      style="width:68px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;text-align:center;"
+                    >
+                    <a href="{{ item.url_to_remove }}" style="font-size:0.8rem;color:var(--text-muted);text-decoration:underline;">
+                      {{ 'cart.general.remove' | t }}
+                    </a>
+                  </div>
+                  <strong>{{ item.final_line_price | money }}</strong>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div style="display:grid;gap:20px;background:var(--surface);padding:24px;border:1px solid var(--border);border-radius:var(--card-radius);">
+          {%- if settings.enable_cart_note -%}
+            <div>
+              <label for="CartPageNote" style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:8px;">
+                {{ 'cart.general.note_label' | t }}
+              </label>
+              <textarea id="CartPageNote" name="note" class="pod-input" rows="3" placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+            </div>
+          {%- endif -%}
+
+          <div class="cart-subtotal">
+            <span>{{ 'cart.general.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p style="margin:0;font-size:0.84rem;color:var(--text-muted);">{{ 'cart.general.taxes_and_shipping' | t }}</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;">
+            <button type="submit" name="update" class="btn btn-outline">Update Bag</button>
+            <button type="submit" name="checkout" class="btn btn-highlight">{{ 'cart.general.checkout' | t }}</button>
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,84 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Bỏ qua đến nội dung",
+      "close": "Đóng",
+      "menu": "Menu",
+      "search": "Tìm kiếm",
+      "cart": "Giỏ hàng",
+      "account": "Tài khoản"
+    },
+    "search": {
+      "title": "Tìm kiếm",
+      "placeholder": "Tìm áo thun, hoodie, tranh in, thiết kế...",
+      "submit": "Tìm",
+      "results_count": "{{ count }} kết quả cho \"{{ terms }}\"",
+      "no_results": "Không tìm thấy sản phẩm nào cho \"{{ terms }}\". Hãy thử từ khóa khác."
+    },
+    "pagination": {
+      "previous": "Trước",
+      "next": "Sau",
+      "page": "Trang {{ current }} / {{ total }}"
+    },
+    "404": {
+      "title": "404 — Không tìm thấy trang",
+      "subtext": "Thiết kế hoặc trang bạn tìm kiếm có thể đã chuyển đổi hoặc hết hàng.",
+      "link": "Xem tất cả sản phẩm"
+    },
+    "password": {
+      "title": "Bộ sưu tập mới sắp ra mắt",
+      "subtitle": "Nhập mật khẩu cửa hàng để truy cập sớm bộ sưu tập Print-on-Demand giới hạn.",
+      "password_placeholder": "Nhập mật khẩu",
+      "enter": "Vào cửa hàng"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Thêm vào giỏ",
+      "quick_add": "+ Thêm nhanh",
+      "sold_out": "Hết hàng",
+      "unavailable": "Không khả dụng",
+      "sale": "Giảm {{ percent }}%",
+      "new": "Mới ra mắt",
+      "quantity": "Số lượng",
+      "size_guide": "Bảng size",
+      "custom_text_label": "Cá nhân hóa chữ in (Tuỳ chọn)",
+      "custom_text_placeholder": "Nhập tên, năm sinh hoặc câu quote muốn in...",
+      "custom_preview": "Xem trước chữ in:",
+      "production_notice": "In theo đơn đặt hàng trong 2–4 ngày làm việc. Không tồn kho lãng phí.",
+      "view_details": "Xem chi tiết"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_collections": "Danh mục sản phẩm",
+      "empty": "Chưa có sản phẩm nào trong bộ sưu tập này.",
+      "sort_by": "Sắp xếp",
+      "filter": "Bộ lọc",
+      "clear_filters": "Xóa bộ lọc",
+      "products_count": "{{ count }} sản phẩm"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Giỏ hàng của bạn",
+      "empty": "Giỏ hàng đang trống.",
+      "continue_shopping": "Khám phá bộ sưu tập mới",
+      "subtotal": "Tạm tính",
+      "taxes_and_shipping": "Thuế & phí vận chuyển được tính khi thanh toán.",
+      "checkout": "Thanh toán ngay",
+      "view_cart": "Xem giỏ hàng",
+      "note_label": "Ghi chú đơn hàng / Lời nhắn quà tặng",
+      "note_placeholder": "Thêm lời chúc hoặc yêu cầu in ấn đặc biệt...",
+      "remove": "Xóa",
+      "free_shipping_remaining": "Mua thêm {{ amount }} để được MIỄN PHÍ vận chuyển",
+      "free_shipping_unlocked": "Chúc mừng! Bạn đã được MIỄN PHÍ vận chuyển!"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Đọc thêm",
+      "back_to_blog": "Quay lại Tạp chí"
+    }
+  }
+}
