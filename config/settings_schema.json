@@ -27,8 +27,8 @@
       {
         "type": "color",
         "id": "color_background",
-        "label": "Page background (Soft Ivory)",
-        "default": "#FCFBF8"
+        "label": "Page background (Pure White)",
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
@@ -39,56 +39,56 @@
       {
         "type": "color",
         "id": "color_surface_alt",
-        "label": "Warm linen accent band",
-        "default": "#F6F3EC"
+        "label": "Soft cream accent band",
+        "default": "#F4F3E8"
       },
       {
         "type": "color",
         "id": "color_text",
-        "label": "Primary text & charcoal headings",
-        "default": "#20211F"
+        "label": "Primary text & midnight navy headings",
+        "default": "#000033"
       },
       {
         "type": "color",
         "id": "color_text_muted",
-        "label": "Secondary / sage muted text",
-        "default": "#5E6456"
+        "label": "Secondary / muted text",
+        "default": "#4B4E6D"
       },
       {
         "type": "color",
         "id": "color_accent",
-        "label": "Secondary button / charcoal accent",
-        "default": "#20211F"
+        "label": "Secondary button / burgundy accent",
+        "default": "#6E2F3E"
       },
       {
         "type": "color",
         "id": "color_accent_text",
         "label": "Text on dark accent",
-        "default": "#FCFBF8"
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "color_highlight",
-        "label": "Primary CTA & star accent (Terracotta)",
-        "default": "#B84F37"
+        "label": "Primary CTA & star accent (Amber Gold)",
+        "default": "#D17B0F"
       },
       {
         "type": "color",
         "id": "color_border",
         "label": "Borders & dividers",
-        "default": "#E3E0D7"
+        "default": "#E5E4DC"
       },
       {
         "type": "color",
         "id": "color_dark_bg",
-        "label": "Footer dark charcoal background",
-        "default": "#20211F"
+        "label": "Footer midnight navy background",
+        "default": "#000033"
       },
       {
         "type": "color",
         "id": "color_dark_text",
-        "label": "Footer warm ivory text",
-        "default": "#FCFBF8"
+        "label": "Footer white text",
+        "default": "#FFFFFF"
       }
     ]
   },
