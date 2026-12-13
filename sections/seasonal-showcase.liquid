@@ -4,7 +4,7 @@
   <div class="container">
     <div class="section-row-head">
       <h2 class="section-title">{{ section.settings.heading }}</h2>
-      <div class="carousel-controls">
+      <div class="carousel-controls seasonal-controls">
         <button type="button" class="carousel-arrow" data-carousel-prev aria-label="Previous">
           {% render 'icon', icon: 'chevron-left' %}
         </button>
@@ -14,10 +14,10 @@
       </div>
     </div>
 
-    <div class="carousel-track seasonal-track" data-carousel-track>
+    <div class="seasonal-layout">
       <a href="{{ section.settings.banner_link | default: target_col.url | default: routes.all_products_collection_url }}" class="seasonal-feature">
         {%- if section.settings.banner_image != blank -%}
-          <img src="{{ section.settings.banner_image | image_url: width: 640 }}" alt="{{ section.settings.banner_cta | escape }}" loading="lazy">
+          <img src="{{ section.settings.banner_image | image_url: width: 840 }}" alt="{{ section.settings.banner_cta | escape }}" loading="lazy">
         {%- else -%}
           {{ 'lifestyle-1' | placeholder_svg_tag }}
         {%- endif -%}
@@ -28,30 +28,32 @@
         </span>
       </a>
 
-      {%- if target_col != blank and target_col.products_count > 0 -%}
-        {%- for product in target_col.products limit: 8 -%}
-          <div class="carousel-product-item">
-            {% render 'product-card', product: product, badge_style: 'bestseller' %}
-          </div>
-        {%- endfor -%}
-      {%- else -%}
-        {%- for i in (1..6) -%}
-          {%- assign p_idx = i | modulo: 6 | plus: 1 -%}
-          <div class="carousel-product-item">
-            <article class="product-card">
-              <div class="product-card__media">
-                {{ 'product-' | append: p_idx | placeholder_svg_tag: 'product-card__img' }}
-                <div class="product-card__badges"><span class="badge">Best Seller</span></div>
-              </div>
-              <div class="product-card__info">
-                <div class="product-card__title">{{ section.settings.heading }} Personalized Gift #{{ i }}</div>
-                <div class="product-card__rating"><span>4.9</span><span class="product-card__star">&#9733;</span><span>({{ i | times: 11 | plus: 38 }})</span></div>
-                <div class="price">$28.95 USD</div>
-              </div>
-            </article>
-          </div>
-        {%- endfor -%}
-      {%- endif -%}
+      <div class="carousel-track seasonal-track" data-carousel-track>
+        {%- if target_col != blank and target_col.products_count > 0 -%}
+          {%- for product in target_col.products limit: 8 -%}
+            <div class="carousel-product-item">
+              {% render 'product-card', product: product, badge_style: 'bestseller' %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..6) -%}
+            {%- assign p_idx = i | modulo: 6 | plus: 1 -%}
+            <div class="carousel-product-item">
+              <article class="product-card">
+                <div class="product-card__media">
+                  {{ 'product-' | append: p_idx | placeholder_svg_tag: 'product-card__img' }}
+                  <div class="product-card__badges"><span class="badge">Best Seller</span></div>
+                </div>
+                <div class="product-card__info">
+                  <div class="product-card__title">{{ section.settings.heading }} Personalized Gift #{{ i }}</div>
+                  <div class="product-card__rating"><span>4.9</span><span class="product-card__star">&#9733;</span><span>({{ i | times: 11 | plus: 38 }})</span></div>
+                  <div class="price">$28.95 USD</div>
+                </div>
+              </article>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
     </div>
   </div>
 </section>
