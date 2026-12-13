@@ -27,8 +27,8 @@
       {
         "type": "color",
         "id": "color_background",
-        "label": "Page background",
-        "default": "#FFFFFF"
+        "label": "Page background (Soft Ivory)",
+        "default": "#FCFBF8"
       },
       {
         "type": "color",
@@ -39,56 +39,56 @@
       {
         "type": "color",
         "id": "color_surface_alt",
-        "label": "Warm peach / cream accent band",
-        "default": "#FFF2E6"
+        "label": "Warm linen accent band",
+        "default": "#F6F3EC"
       },
       {
         "type": "color",
         "id": "color_text",
-        "label": "Primary text & navy headings",
-        "default": "#0F233C"
+        "label": "Primary text & charcoal headings",
+        "default": "#20211F"
       },
       {
         "type": "color",
         "id": "color_text_muted",
-        "label": "Secondary / muted text",
-        "default": "#556274"
+        "label": "Secondary / sage muted text",
+        "default": "#5E6456"
       },
       {
         "type": "color",
         "id": "color_accent",
-        "label": "Secondary button / dark navy accent",
-        "default": "#0F233C"
+        "label": "Secondary button / charcoal accent",
+        "default": "#20211F"
       },
       {
         "type": "color",
         "id": "color_accent_text",
         "label": "Text on dark accent",
-        "default": "#FFFFFF"
+        "default": "#FCFBF8"
       },
       {
         "type": "color",
         "id": "color_highlight",
-        "label": "Primary CTA & star accent (Burnt Orange)",
-        "default": "#E66F33"
+        "label": "Primary CTA & star accent (Terracotta)",
+        "default": "#B84F37"
       },
       {
         "type": "color",
         "id": "color_border",
         "label": "Borders & dividers",
-        "default": "#E6E8EC"
+        "default": "#E3E0D7"
       },
       {
         "type": "color",
         "id": "color_dark_bg",
-        "label": "Footer dark navy background",
-        "default": "#0F233C"
+        "label": "Footer dark charcoal background",
+        "default": "#20211F"
       },
       {
         "type": "color",
         "id": "color_dark_text",
-        "label": "Footer light text",
-        "default": "#F7F8FA"
+        "label": "Footer warm ivory text",
+        "default": "#FCFBF8"
       }
     ]
   },
