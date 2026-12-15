@@ -17,12 +17,12 @@
     <style>
       :root {
         --bg: {{ settings.color_background | default: '#FFFFFF' }};
-        --cream: {{ settings.color_surface_alt | default: '#F4F3E8' }};
-        --navy: {{ settings.color_text | default: '#000033' }};
-        --muted: {{ settings.color_text_muted | default: '#4B4E6D' }};
-        --burgundy: {{ settings.color_accent | default: '#6E2F3E' }};
-        --gold: {{ settings.color_highlight | default: '#D17B0F' }};
-        --border: {{ settings.color_border | default: '#E5E4DC' }};
+        --cream: {{ settings.color_surface_alt | default: '#FAF3F4' }};
+        --navy: {{ settings.color_text | default: '#1E1316' }};
+        --muted: {{ settings.color_text_muted | default: '#6B545A' }};
+        --burgundy: {{ settings.color_highlight | default: '#800020' }};
+        --gold: {{ settings.color_highlight | default: '#800020' }};
+        --border: {{ settings.color_border | default: '#EBE0E2' }};
       }
 
       *, *::before, *::after { box-sizing: border-box; }
@@ -86,10 +86,10 @@
         border-radius: 22px;
         padding: 12px;
         background:
-          radial-gradient(circle at 88% 18%, rgba(209, 123, 15, 0.28), transparent 46%),
-          radial-gradient(circle at 12% 85%, rgba(110, 47, 62, 0.55), transparent 52%),
-          linear-gradient(135deg, #000033 0%, #0A0A47 58%, #1C0D26 100%);
-        box-shadow: 0 24px 56px rgba(0, 0, 51, 0.22), 0 4px 14px rgba(0, 0, 51, 0.12);
+          radial-gradient(circle at 88% 18%, rgba(212, 163, 115, 0.28), transparent 46%),
+          radial-gradient(circle at 12% 85%, rgba(128, 0, 32, 0.65), transparent 54%),
+          linear-gradient(135deg, #3D0814 0%, #5C0A1E 55%, #24040C 100%);
+        box-shadow: 0 24px 56px rgba(61, 8, 20, 0.26), 0 4px 14px rgba(61, 8, 20, 0.14);
         position: relative;
         overflow: hidden;
         color: #FFFFFF;
@@ -434,7 +434,7 @@
             text: qrEl.dataset.identifier,
             width: 120,
             height: 120,
-            colorDark: '#000033',
+            colorDark: '#3D0814',
             colorLight: '#FFFFFF'
           });
         }
