@@ -39,26 +39,26 @@
       {
         "type": "color",
         "id": "color_surface_alt",
-        "label": "Soft rose-cream accent band",
-        "default": "#FAF3F4"
+        "label": "Light teal accent band",
+        "default": "#EBF7F7"
       },
       {
         "type": "color",
         "id": "color_text",
-        "label": "Primary text & headings",
-        "default": "#1E1316"
+        "label": "Primary text & black headings",
+        "default": "#111315"
       },
       {
         "type": "color",
         "id": "color_text_muted",
         "label": "Secondary / muted text",
-        "default": "#6B545A"
+        "default": "#526066"
       },
       {
         "type": "color",
         "id": "color_accent",
-        "label": "Secondary button / deep maroon accent",
-        "default": "#5C0A1E"
+        "label": "Secondary button / deep teal accent",
+        "default": "#0A6B6B"
       },
       {
         "type": "color",
@@ -69,20 +69,20 @@
       {
         "type": "color",
         "id": "color_highlight",
-        "label": "Primary CTA & brand accent (Maroon)",
-        "default": "#800020"
+        "label": "Primary CTA & brand accent (Teal)",
+        "default": "#0D8A8A"
       },
       {
         "type": "color",
         "id": "color_border",
         "label": "Borders & dividers",
-        "default": "#EBE0E2"
+        "default": "#D6ECEC"
       },
       {
         "type": "color",
         "id": "color_dark_bg",
-        "label": "Footer velvet maroon background",
-        "default": "#3D0814"
+        "label": "Footer modern black background",
+        "default": "#111315"
       },
       {
         "type": "color",
