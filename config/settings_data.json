@@ -2,14 +2,14 @@
   "current": {
     "color_background": "#FFFFFF",
     "color_surface": "#FFFFFF",
-    "color_surface_alt": "#FDF3F0",
-    "color_text": "#2D2A32",
-    "color_text_muted": "#6E6875",
-    "color_accent": "#7FB3A8",
-    "color_accent_text": "#FFFFFF",
-    "color_highlight": "#DF7A72",
-    "color_border": "#EFE6E4",
-    "color_dark_bg": "#3A3342",
+    "color_surface_alt": "#F6F2C3",
+    "color_text": "#2C2630",
+    "color_text_muted": "#645D6B",
+    "color_accent": "#CFC0D7",
+    "color_accent_text": "#2C2630",
+    "color_highlight": "#EFB7AB",
+    "color_border": "#EAE4E7",
+    "color_dark_bg": "#3B3442",
     "color_dark_text": "#FFFFFF",
     "font_heading": "playfair_display_n7",
     "font_body": "poppins_n4",
@@ -36,8 +36,8 @@
           "text": "🎄 Last-minute gifts, made in the USA",
           "link_label": "Shop now",
           "link": "",
-          "bg_color": "#DF7A72",
-          "text_color": "#FFFFFF"
+          "bg_color": "#EFB7AB",
+          "text_color": "#2C2630"
         }
       },
       "header": {
