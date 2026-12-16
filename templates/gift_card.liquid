@@ -17,12 +17,12 @@
     <style>
       :root {
         --bg: {{ settings.color_background | default: '#FFFFFF' }};
-        --cream: {{ settings.color_surface_alt | default: '#EBF7F7' }};
-        --navy: {{ settings.color_text | default: '#111315' }};
-        --muted: {{ settings.color_text_muted | default: '#526066' }};
-        --burgundy: {{ settings.color_highlight | default: '#0D8A8A' }};
-        --gold: {{ settings.color_highlight | default: '#0D8A8A' }};
-        --border: {{ settings.color_border | default: '#D6ECEC' }};
+        --cream: {{ settings.color_surface_alt | default: '#FDF3F0' }};
+        --navy: {{ settings.color_text | default: '#2D2A32' }};
+        --muted: {{ settings.color_text_muted | default: '#6E6875' }};
+        --burgundy: {{ settings.color_accent | default: '#7FB3A8' }};
+        --gold: {{ settings.color_highlight | default: '#DF7A72' }};
+        --border: {{ settings.color_border | default: '#EFE6E4' }};
       }
 
       *, *::before, *::after { box-sizing: border-box; }
@@ -86,10 +86,10 @@
         border-radius: 22px;
         padding: 12px;
         background:
-          radial-gradient(circle at 86% 18%, rgba(45, 212, 191, 0.3), transparent 46%),
-          radial-gradient(circle at 14% 85%, rgba(13, 138, 138, 0.55), transparent 54%),
-          linear-gradient(135deg, #111315 0%, #0B2E31 58%, #071A1C 100%);
-        box-shadow: 0 24px 56px rgba(17, 19, 21, 0.24), 0 4px 14px rgba(13, 138, 138, 0.14);
+          radial-gradient(circle at 86% 18%, rgba(223, 122, 114, 0.38), transparent 48%),
+          radial-gradient(circle at 14% 85%, rgba(127, 179, 168, 0.45), transparent 54%),
+          linear-gradient(135deg, #3A3342 0%, #52455E 58%, #2D2A32 100%);
+        box-shadow: 0 24px 56px rgba(58, 51, 66, 0.22), 0 4px 14px rgba(223, 122, 114, 0.14);
         position: relative;
         overflow: hidden;
         color: #FFFFFF;
@@ -106,7 +106,7 @@
       .gc-card-inner {
         height: 100%;
         border-radius: 14px;
-        border: 1px solid rgba(45, 212, 191, 0.45);
+        border: 1px solid rgba(253, 243, 240, 0.42);
         padding: clamp(18px, 3.5vw, 28px);
         display: flex;
         flex-direction: column;
@@ -133,8 +133,8 @@
       .gc-card-pill {
         padding: 4px 12px;
         border-radius: 99px;
-        background: rgba(13, 138, 138, 0.85);
-        border: 1px solid rgba(235, 247, 247, 0.4);
+        background: rgba(223, 122, 114, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.45);
         color: #FFFFFF;
         font-size: 0.66rem;
         font-weight: 700;
@@ -153,7 +153,7 @@
         font-size: 0.7rem;
         letter-spacing: 0.2em;
         text-transform: uppercase;
-        color: #5EEAD4;
+        color: #F7D1CD;
         font-weight: 600;
       }
 
@@ -434,7 +434,7 @@
             text: qrEl.dataset.identifier,
             width: 120,
             height: 120,
-            colorDark: '#111315',
+            colorDark: '#3A3342',
             colorLight: '#FFFFFF'
           });
         }
