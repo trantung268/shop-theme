@@ -39,50 +39,50 @@
       {
         "type": "color",
         "id": "color_surface_alt",
-        "label": "Pastel Buttercup accent band",
-        "default": "#F6F2C3"
+        "label": "Soft pastel blush accent band",
+        "default": "#FDF3F0"
       },
       {
         "type": "color",
         "id": "color_text",
-        "label": "Primary text & headings",
-        "default": "#2C2630"
+        "label": "Primary text & soft charcoal headings",
+        "default": "#2D2A32"
       },
       {
         "type": "color",
         "id": "color_text_muted",
         "label": "Secondary / muted text",
-        "default": "#645D6B"
+        "default": "#6E6875"
       },
       {
         "type": "color",
         "id": "color_accent",
-        "label": "Secondary accent (Lavender)",
-        "default": "#CFC0D7"
+        "label": "Secondary button / pastel sage mint",
+        "default": "#7FB3A8"
       },
       {
         "type": "color",
         "id": "color_accent_text",
-        "label": "Text on pastel accent",
-        "default": "#2C2630"
+        "label": "Text on dark accent",
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "color_highlight",
-        "label": "Primary CTA & highlight (Soft Peach)",
-        "default": "#EFB7AB"
+        "label": "Primary CTA & brand accent (Pastel Coral)",
+        "default": "#DF7A72"
       },
       {
         "type": "color",
         "id": "color_border",
         "label": "Borders & dividers",
-        "default": "#EAE4E7"
+        "default": "#EFE6E4"
       },
       {
         "type": "color",
         "id": "color_dark_bg",
-        "label": "Footer deep lavender-charcoal background",
-        "default": "#3B3442"
+        "label": "Footer dusty plum background",
+        "default": "#3A3342"
       },
       {
         "type": "color",
